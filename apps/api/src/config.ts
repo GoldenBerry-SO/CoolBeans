@@ -41,7 +41,7 @@ export interface Config {
 		apiBase?: string;
 	};
 	/**
-	 * Stripe for *our* subscription business: customers paying Goldenberry for hosted Cool
+	 * Stripe for *our* subscription business: customers paying the operator for hosted Cool
 	 * Beans. Entirely separate from `stripe` above, which is a customer's own integration
 	 * for selling their software. Different keys, different webhook URL, different secret.
 	 *

@@ -63,7 +63,7 @@ describe('a platform subscription event cannot issue a licence key', () => {
 			kind: 'perpetual',
 		});
 
-		// Somebody paying Goldenberry for Pro, delivered to the customer-product endpoint.
+		// Somebody paying the operator for Pro, delivered to the customer-product endpoint.
 		const res = await h.app.request('/v1/stripe/webhook', {
 			method: 'POST',
 			headers: { 'stripe-signature': 'valid', 'Content-Type': 'application/json' },

@@ -4,7 +4,7 @@
 	"type": "module",
 	"description": "Drop-in licensing for Node, Electron, Tauri, and the browser. The key is the credential.",
 	"license": "MIT",
-	"author": "GoldenBerry",
+	"author": "Cool Beans",
 	"homepage": "https://coolbeans.tools",
 	"repository": {
 		"type": "git",

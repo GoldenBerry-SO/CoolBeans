@@ -35,7 +35,7 @@ const PAYING_STATUSES = new Set(['active', 'trialing', 'past_due']);
  * being configured in.
  */
 /**
- * The app another Goldenberry product stamped on this event's object, if any.
+ * The app a sibling product on the same Stripe account stamped on this event's object, if any.
  *
  * Read from wherever the object carries metadata: sessions and subscriptions have their
  * own, invoices carry the subscription's copy under subscription_details. Returns null

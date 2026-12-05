@@ -53,7 +53,7 @@ export function registerBillingWebhook(app: OpenAPIHono, deps: AppDeps): void {
 			);
 		}
 
-		// One Stripe account carries several Goldenberry apps, and Stripe fans every event
+		// One Stripe account carries several of the operator's apps, and Stripe fans every event
 		// out to every endpoint. An event stamped for a sibling app bounces here, BEFORE
 		// the claim: it is not this endpoint's audience, and claiming it would write a
 		// provider_events row and a warn log for every sibling event forever. 200, so

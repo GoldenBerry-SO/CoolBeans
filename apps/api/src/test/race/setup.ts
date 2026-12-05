@@ -11,7 +11,7 @@ const URL = `postgres://postgres:beans@localhost:${PORT}/coolbeans`;
 
 /**
  * Same container recipe as scripts/postgres/atomicity.sh, and deliberately Postgres 16:
- * the shared GoldenBerry cluster runs 16, and a race suite proving MVCC behaviour on a
+ * the shared production cluster runs 16, and a race suite proving MVCC behaviour on a
  * different major version would be an oracle for the wrong database.
  */
 export default async function setup(project: TestProject) {

@@ -4,8 +4,8 @@
 > "Your licence? Cool beans — you're all set."
 >
 > Working name: **Cool Beans** · Domain: `coolbeans.tools` · npm: `@coolbeans/sdk` · CLI: `beans` · Cloud: `app.coolbeans.tools`
-> Operator of the hosted instance: **Goldenberry** · First product on it: **Clementine**
-> Status: Draft v1 · Owner: Goldenberry · Build in its own repo / standalone.
+> First product on the hosted instance: **Clementine**
+> Status: Draft v1 · Build in its own repo / standalone.
 
 Throughout this doc, `<PREFIX>` is a product's key prefix (Clementine's is `CLEM`). The client-facing
 contract in **§9 is frozen first** — Clementine and every other product builds against it, so it must
@@ -50,10 +50,10 @@ their machines, and Cool Beans is the source of truth for whether that key is st
 
 It is **general** (many products, one service), **open source and self-hostable under MIT** (anyone
 can run their own with no strings), with a **hosted cloud instance** as the convenience option.
-Goldenberry runs the cloud instance; Clementine is its first product. It is a **drop-in for the Lemon
+The operator runs the cloud instance; Clementine is its first product. It is a **drop-in for the Lemon
 Squeezy License API**, so existing clients barely change.
 
-It replaces what Lemon Squeezy did for Goldenberry products and matches the feature depth of the
+It replaces what Lemon Squeezy did for the operator's products and matches the feature depth of the
 commercial incumbents (Keygen, Cryptlex, keygate) while staying deliberately smaller, permissively
 licensed, and lightweight.
 
@@ -63,7 +63,7 @@ licensed, and lightweight.
 
 - **Lemon Squeezy's account verification stalled, blocking sales.** We want to own the license layer,
   not depend on a reseller's approval or roadmap.
-- **The buy → key → activate → validate problem recurs across every Goldenberry product** (Clementine
+- **The buy → key → activate → validate problem recurs across every product the operator ships** (Clementine
   today; Hexis, PhotoGlide, Pace, and others later). Build it once, reuse it.
 - **Stripe has no native license-key feature** (confirmed against 2026 Stripe docs and Sessions 2026;
   Stripe Managed Payments is a merchant-of-record option but still does not issue keys). The glue is
@@ -794,9 +794,9 @@ single-process install.) Env:
 - `SIGNING_KEY_SECRET` (encrypts signing private keys at rest)
 - `ADMIN_TOKEN`
 
-### Cloud (Goldenberry's instance)
+### Cloud (the hosted instance)
 
-Runs on Goldenberry's k8s infrastructure at `app.coolbeans.tools`: Docker images built in CI, pushed
+Runs on the operator's k8s infrastructure at `app.coolbeans.tools`: Docker images built in CI, pushed
 to GHCR, rolled out via the GitOps infra repo (the same pipeline as pleasehold). Postgres + Redis
 alongside. Secrets via the deployment env. Rate limiting of 30 req/min/IP on `/v1/*` enforced by the
 Redis-backed middleware (the webhook path excluded — it's protected by signature verification
@@ -886,5 +886,5 @@ set / your licence is good," which is exactly what a valid check returns — app
 a working name and can be swapped with a single find-and-replace (`Cool Beans` → name; `coolbeans` →
 slug; `@coolbeans` → npm scope; `beans` → CLI) if a better one clears.
 
-Runners-up held in reserve: **Golden Ticket** (warm, on-brand with Goldenberry; needs a domain variant
+Runners-up held in reserve: **Golden Ticket** (warm; needs a domain variant
 like `goldticket.dev`), **Latchstring**, **Placet**, **Postern**.

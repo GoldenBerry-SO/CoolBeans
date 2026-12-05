@@ -66,7 +66,7 @@ function protocolOf(base: string): 'http' | 'https' {
 export const ACCOUNT_METADATA_KEY = 'coolbeans_account_id';
 
 /**
- * The Goldenberry-wide app stamp. One Stripe account carries billing for several
+ * The account-wide app stamp. One Stripe account carries billing for several
  * products, and Stripe fans every subscribed event out to every webhook endpoint on the
  * account — so every consumer needs a cheap way to say "not mine" before touching its
  * own tables. Every app stamps `gb_app: <its slug>` on the customers, sessions and

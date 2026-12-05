@@ -36,19 +36,19 @@ beforeEach(async () => {
 
 describe('console magic-code auth', () => {
 	it('first sign-in bootstraps the account and mints a working session', async () => {
-		const req = await post('/auth/request-code', { email: 'chris@goldenberry.io' });
+		const req = await post('/auth/request-code', { email: 'chris@example.com' });
 		expect(req.status).toBe(200);
 		expect(h.email.sent).toHaveLength(1);
 
 		const verify = await post('/auth/verify', {
-			email: 'chris@goldenberry.io',
+			email: 'chris@example.com',
 			code: lastCode(),
 			name: 'Chris',
 		});
 		expect(verify.status).toBe(200);
 		const token = verify.body.token as string;
 		expect(token.startsWith('cbs_')).toBe(true);
-		expect((verify.body.admin as { email: string }).email).toBe('chris@goldenberry.io');
+		expect((verify.body.admin as { email: string }).email).toBe('chris@example.com');
 
 		// The session works against the admin API.
 		const res = await h.app.request('/admin/products', {
@@ -58,8 +58,8 @@ describe('console magic-code auth', () => {
 	});
 
 	it('after bootstrap, unknown emails get the same answer but no code (no enumeration)', async () => {
-		await post('/auth/request-code', { email: 'chris@goldenberry.io' });
-		await post('/auth/verify', { email: 'chris@goldenberry.io', code: lastCode() });
+		await post('/auth/request-code', { email: 'chris@example.com' });
+		await post('/auth/verify', { email: 'chris@example.com', code: lastCode() });
 		const sentBefore = h.email.sent.length;
 
 		const req = await post('/auth/request-code', { email: 'stranger@evil.io' });
@@ -68,37 +68,37 @@ describe('console magic-code auth', () => {
 	});
 
 	it('rejects a wrong code and locks after too many attempts', async () => {
-		await post('/auth/request-code', { email: 'chris@goldenberry.io' });
+		await post('/auth/request-code', { email: 'chris@example.com' });
 		for (let i = 0; i < 5; i++) {
-			const bad = await post('/auth/verify', { email: 'chris@goldenberry.io', code: '000000' });
+			const bad = await post('/auth/verify', { email: 'chris@example.com', code: '000000' });
 			expect(bad.status).toBe(401);
 		}
 		// Even the right code is dead after the attempt cap.
-		const right = await post('/auth/verify', { email: 'chris@goldenberry.io', code: lastCode() });
+		const right = await post('/auth/verify', { email: 'chris@example.com', code: lastCode() });
 		expect(right.status).toBe(401);
 	});
 
 	it('codes expire', async () => {
-		await post('/auth/request-code', { email: 'chris@goldenberry.io' });
+		await post('/auth/request-code', { email: 'chris@example.com' });
 		const code = lastCode();
 		h.clock.advance(11 * 60_000);
-		const verify = await post('/auth/verify', { email: 'chris@goldenberry.io', code });
+		const verify = await post('/auth/verify', { email: 'chris@example.com', code });
 		expect(verify.status).toBe(401);
 	});
 
 	it('a code is single-use', async () => {
-		await post('/auth/request-code', { email: 'chris@goldenberry.io' });
+		await post('/auth/request-code', { email: 'chris@example.com' });
 		const code = lastCode();
-		expect((await post('/auth/verify', { email: 'chris@goldenberry.io', code })).status).toBe(200);
-		expect((await post('/auth/verify', { email: 'chris@goldenberry.io', code })).status).toBe(401);
+		expect((await post('/auth/verify', { email: 'chris@example.com', code })).status).toBe(200);
+		expect((await post('/auth/verify', { email: 'chris@example.com', code })).status).toBe(401);
 	});
 
 	it('atomically consumes a code when verification requests race', async () => {
-		await post('/auth/request-code', { email: 'chris@goldenberry.io' });
+		await post('/auth/request-code', { email: 'chris@example.com' });
 		const code = lastCode();
 		const results = await Promise.all([
-			post('/auth/verify', { email: 'chris@goldenberry.io', code }),
-			post('/auth/verify', { email: 'chris@goldenberry.io', code }),
+			post('/auth/verify', { email: 'chris@example.com', code }),
+			post('/auth/verify', { email: 'chris@example.com', code }),
 		]);
 		expect(results.map((result) => result.status).sort()).toEqual([200, 401]);
 	});
@@ -127,14 +127,14 @@ describe('console magic-code auth', () => {
 		});
 		const statuses = [];
 		for (let i = 0; i < 5; i++) {
-			statuses.push((await post('/auth/request-code', { email: 'chris@goldenberry.io' })).status);
+			statuses.push((await post('/auth/request-code', { email: 'chris@example.com' })).status);
 		}
 		expect(statuses.filter((status) => status === 429)).toHaveLength(2);
 	});
 
 	it('sign-out revokes the session', async () => {
-		await post('/auth/request-code', { email: 'chris@goldenberry.io' });
-		const verify = await post('/auth/verify', { email: 'chris@goldenberry.io', code: lastCode() });
+		await post('/auth/request-code', { email: 'chris@example.com' });
+		const verify = await post('/auth/verify', { email: 'chris@example.com', code: lastCode() });
 		const token = verify.body.token as string;
 		await post('/auth/signout', {}, token);
 		const res = await h.app.request('/admin/products', {
@@ -144,8 +144,8 @@ describe('console magic-code auth', () => {
 	});
 
 	it('sessions expire after their TTL', async () => {
-		await post('/auth/request-code', { email: 'chris@goldenberry.io' });
-		const verify = await post('/auth/verify', { email: 'chris@goldenberry.io', code: lastCode() });
+		await post('/auth/request-code', { email: 'chris@example.com' });
+		const verify = await post('/auth/verify', { email: 'chris@example.com', code: lastCode() });
 		const token = verify.body.token as string;
 		h.clock.advance(31 * 86_400_000);
 		const res = await h.app.request('/admin/products', {
@@ -157,9 +157,9 @@ describe('console magic-code auth', () => {
 
 describe('audit attribution (PRD §16)', () => {
 	it('names the signed-in admin as the actor, not a generic "admin"', async () => {
-		await post('/auth/request-code', { email: 'chris@goldenberry.io' });
+		await post('/auth/request-code', { email: 'chris@example.com' });
 		const verify = await post('/auth/verify', {
-			email: 'chris@goldenberry.io',
+			email: 'chris@example.com',
 			code: lastCode(),
 			name: 'Chris',
 		});
@@ -188,7 +188,7 @@ describe('audit attribution (PRD §16)', () => {
 		});
 		const audit = (await res.json()) as { audit: { action: string; actor: string }[] };
 		const disabled = audit.audit.find((e) => e.action === 'license.disabled');
-		expect(disabled?.actor).toBe('admin:chris@goldenberry.io');
+		expect(disabled?.actor).toBe('admin:chris@example.com');
 
 		// The env admin token stays distinguishable from a human session.
 		const viaToken = await h.app.request('/admin/products', { headers: h.adminHeaders });
@@ -199,7 +199,7 @@ describe('audit attribution (PRD §16)', () => {
 describe('dev convenience: logging the magic code', () => {
 	it('logs the code when explicitly enabled for local development', async () => {
 		h = await makeHarness({ config: { logMagicCodes: true } });
-		await post('/auth/request-code', { email: 'chris@goldenberry.io' });
+		await post('/auth/request-code', { email: 'chris@example.com' });
 		const code = lastCode();
 		const logged = h.logger.lines.find((l) => l.message.includes('magic code'));
 		expect(logged).toBeTruthy();
@@ -212,20 +212,20 @@ describe('dev convenience: logging the magic code', () => {
 		h = await makeHarness({ config: { logMagicCodes: true } });
 		h.deps.email = undefined;
 
-		const req = await post('/auth/request-code', { email: 'chris@goldenberry.io' });
+		const req = await post('/auth/request-code', { email: 'chris@example.com' });
 		expect(req.status).toBe(200);
 
 		const logged = h.logger.lines.find((l) => l.message.includes('magic code'));
 		const code = (logged?.fields as { code: string } | undefined)?.code;
 		expect(code).toMatch(/^\d{6}$/);
 
-		const verify = await post('/auth/verify', { email: 'chris@goldenberry.io', code });
+		const verify = await post('/auth/verify', { email: 'chris@example.com', code });
 		expect(verify.status).toBe(200);
 		expect(verify.body.token).toBeTruthy();
 	});
 
 	it('never logs the code by default', async () => {
-		await post('/auth/request-code', { email: 'chris@goldenberry.io' });
+		await post('/auth/request-code', { email: 'chris@example.com' });
 		const code = lastCode();
 		expect(JSON.stringify(h.logger.lines)).not.toContain(code);
 	});

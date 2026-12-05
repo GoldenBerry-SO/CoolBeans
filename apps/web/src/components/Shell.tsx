@@ -279,10 +279,10 @@ function AppSidebar({ onSignOut }: { onSignOut: () => void }) {
 				</a>
 				<div className="mx-2 mt-2.5 flex items-center gap-2.5 border-ink/8 border-t pt-3">
 					<span className="inline-flex h-[29px] w-[29px] flex-none items-center justify-center rounded-full bg-positive-tint font-semibold text-[12px] text-positive">
-						{(adminEmail ?? 'G').charAt(0).toUpperCase()}
+						{(adminEmail ?? 'C').charAt(0).toUpperCase()}
 					</span>
 					<div className="min-w-0 flex-1 leading-[1.2]">
-						<div className="truncate font-medium text-[12.5px]">{adminEmail ?? 'Goldenberry'}</div>
+						<div className="truncate font-medium text-[12.5px]">{adminEmail ?? 'Cool Beans'}</div>
 						<div className="truncate text-[10.5px] text-ink-faint">
 							{adminEmail ? 'admin · magic code' : 'admin · global token'}
 						</div>

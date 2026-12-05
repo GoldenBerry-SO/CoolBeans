@@ -105,7 +105,7 @@ function InviteDialog({ onClose }: { onClose: () => void }) {
 				<input
 					value={email}
 					onChange={(e) => setEmail(e.target.value)}
-					placeholder="teammate@goldenberry.io"
+					placeholder="teammate@example.com"
 					className={inputClass}
 				/>
 			</Field>

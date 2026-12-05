@@ -116,7 +116,7 @@ The vendor's own Stripe account. This is the one a self-hoster sets.
 
 Platform billing, hosted Cool Beans only. Leave blank for self-host.
 
-This is Goldenberry charging customers for hosted Cool Beans, **not** a customer selling their own
+This is the operator charging customers for hosted Cool Beans, **not** a customer selling their own
 software. That's `STRIPE_SECRET_KEY` above, and the two must be different Stripe accounts. Sharing
 one puts both flows on a single event stream where a Pro purchase can be mistaken for a product
 sale. The server refuses to start if they match in production.

@@ -366,7 +366,7 @@ describe('upgrading clears the overage record', () => {
 	});
 });
 
-describe('sharing the Stripe account with other Goldenberry apps', () => {
+describe('sharing the Stripe account with sibling apps', () => {
 	// The platform account will carry billing for several products. Stripe fans every
 	// subscribed event out to every endpoint, so this webhook will receive sibling apps'
 	// lifecycle events forever. An event that positively names another app must bounce

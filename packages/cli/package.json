@@ -4,7 +4,7 @@
 	"type": "module",
 	"description": "beans, the Cool Beans admin CLI.",
 	"license": "MIT",
-	"author": "GoldenBerry",
+	"author": "Cool Beans",
 	"homepage": "https://coolbeans.tools",
 	"repository": {
 		"type": "git",

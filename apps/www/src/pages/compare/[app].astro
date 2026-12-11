@@ -1,6 +1,6 @@
 ---
 // ABOUTME: One page per product from src/catalog/alternatives.ts: the two feature by feature, when the other one is the
-// ABOUTME: better choice, when Cool Beans is, two questions people ask, and the maker's pages every fact came from.
+// ABOUTME: better choice and when Cool Beans is as two panels, two questions people ask, and the sources of every fact.
 import { type Alternative, alternatives, features } from '../../catalog/alternatives';
 import { faqPage } from '../../catalog/faq';
 import { longDate, SITE } from '../../catalog/site';
@@ -50,7 +50,7 @@ const h2 =
 			)
 		}
 
-		<table id="compare" class="compare stack mt-10 w-full border-collapse text-[15px] leading-[1.45]">
+		<table id="compare" class="compare stack versus mt-10 w-full border-collapse text-[15px] leading-[1.45]">
 			<thead>
 				<tr>
 					<th scope="col"><span class="sr-only">Feature</span></th>
@@ -82,8 +82,8 @@ const h2 =
 			>. “Not stated” means the maker’s pages say nothing either way.
 		</p>
 
-		<div class="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
-			<div>
+		<div id="verdict" class="mt-12 grid gap-5 md:grid-cols-2">
+			<div class="rounded-2xl border border-ink/10 bg-white p-7">
 				<h2 class={h2}>Choose {entry.name} when</h2>
 				<ul
 					id="choose"
@@ -92,9 +92,9 @@ const h2 =
 					{entry.choose.map((reason) => <li>{reason}</li>)}
 				</ul>
 			</div>
-			<div>
+			<div class="rounded-2xl border border-chip-line bg-chip/60 p-7">
 				<h2 class={h2}>Choose Cool Beans when</h2>
-				<p id="fit" class="mt-4 mb-0 text-pretty text-[16px] text-smoke leading-[1.6]">
+				<p id="fit" class="mt-4 mb-0 text-pretty text-[16px] text-slate-warm leading-[1.6]">
 					{entry.fit}
 				</p>
 			</div>

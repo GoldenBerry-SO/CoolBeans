@@ -8,6 +8,19 @@ import Cta from '../../components/Cta.astro';
 import Page from '../../components/Page.astro';
 
 const entry = pageAt('/guides');
+// The mark on each card, drawn in the stroke of the home page's feature tiles: a card for the checkout, a shield
+// for the signature, a display for the Mac, a window for Electron. A guide with no mark of its own gets the key.
+const key = 'M11.5 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M10.5 11 L20 20.5 M17 17.5 L19.5 15';
+const marks: Record<string, string> = {
+	'licence-key-after-stripe-checkout':
+		'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M3 10h18 M7 15h4',
+	'offline-licence-verification-ed25519':
+		'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z M9 12l2 2 4-4',
+	'licence-mac-app-outside-app-store':
+		'M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M8 20h8 M12 16v4',
+	'licence-electron-app':
+		'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M3 9h18 M6.5 6.5h.01 M9.5 6.5h.01',
+};
 const crumbs = {
 	'@type': 'BreadcrumbList',
 	itemListElement: [
@@ -29,13 +42,50 @@ const crumbs = {
 		<ul id="all" class="mt-10 mb-0 grid list-none gap-5 p-0 md:grid-cols-2">
 			{
 				guides.map((guide) => (
-					<li class="rounded-[14px] border border-ink/9 bg-white p-6 hover:border-ink/25">
-						<h2 class="m-0 font-semibold text-[19px] leading-[1.3]">
-							<a href={guide.path} class="text-ink no-underline hover:text-moss">
-								{guide.heading}
-							</a>
-						</h2>
-						<p class="mt-2 mb-0 text-[15px] text-smoke leading-[1.55]">{guide.description}</p>
+					<li class="group relative flex gap-5 rounded-[14px] border border-ink/9 bg-white p-6 transition-colors hover:border-ink/25">
+						<span
+							aria-hidden="true"
+							class="grid size-11 shrink-0 place-items-center rounded-[11px] border border-chip-line bg-chip"
+						>
+							<svg
+								width="22"
+								height="22"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="#3f6b12"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d={marks[guide.slug] ?? key} />
+							</svg>
+						</span>
+						<div class="min-w-0 flex-1">
+							<div class="flex items-start justify-between gap-3">
+								<h2 class="m-0 font-semibold text-[19px] leading-[1.3]">
+									<a
+										href={guide.path}
+										class="text-ink no-underline after:absolute after:inset-0 after:rounded-[14px] group-hover:text-moss"
+									>
+										{guide.heading}
+									</a>
+								</h2>
+								<svg
+									width="16"
+									height="16"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.2"
+									stroke-linecap="round"
+									aria-hidden="true"
+									class="mt-1 shrink-0 text-ash transition-transform group-hover:translate-x-0.5 group-hover:text-moss"
+								>
+									<path d="M5 12h14M13 6l6 6-6 6" />
+								</svg>
+							</div>
+							<p class="mt-2 mb-0 text-[15px] text-smoke leading-[1.55]">{guide.description}</p>
+						</div>
 					</li>
 				))
 			}

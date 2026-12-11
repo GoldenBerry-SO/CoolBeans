@@ -1,6 +1,6 @@
 ---
-// ABOUTME: A list of questions with their answers open, as the questions page and each comparison show them:
-// ABOUTME: a rule above each, the question as a heading, the answer and at most one link onward.
+// ABOUTME: A list of questions with their answers open: a rule above each, the question as a heading, the answer and
+// ABOUTME: at most one link onward. Two to a row on a comparison, one column beside its topic on the questions page.
 interface Props {
 	questions: {
 		id?: string;
@@ -8,18 +8,25 @@ interface Props {
 		answer: string;
 		more?: { href: string; label: string };
 	}[];
+	/** One column, for a list that sits beside its own heading. */
+	single?: boolean;
 }
-const { questions } = Astro.props;
+const { questions, single = false } = Astro.props;
 ---
 
-<div class="grid gap-x-12 md:grid-cols-2">
+<div class:list={['grid gap-x-12', !single && 'md:grid-cols-2']}>
 	{
 		questions.map((entry) => (
 			<div id={entry.id} class="scroll-mt-24 border-ink/10 border-t py-6">
 				<h3 class="m-0 text-balance font-semibold text-[17px] text-ink leading-[1.35]">
 					{entry.question}
 				</h3>
-				<p class="mt-2.5 mb-0 max-w-[520px] text-pretty text-[15px] text-smoke leading-[1.6]">
+				<p
+					class:list={[
+						'mt-2.5 mb-0 text-pretty text-[15px] text-smoke leading-[1.6]',
+						single ? 'max-w-[620px]' : 'max-w-[520px]',
+					]}
+				>
 					{entry.answer}
 				</p>
 				{entry.more && (

@@ -1,0 +1,135 @@
+---
+// ABOUTME: The offline film: the network drops, the app reads its stored signed token, checks the signature against
+// ABOUTME: the public key in its bundle and stays unlocked with the reason cached. Follows docs/offline.
+import Film from './Film.astro';
+
+interface Props {
+	/** On the coal band of the home page. */
+	dark?: boolean;
+}
+const { dark = false } = Astro.props;
+---
+
+<div class:list={[dark && 'film-on-dark']}>
+	<Film
+		name="offline"
+		title="a licence check with the network off"
+		length={6000}
+		wide={[680, 230]}
+		compact={[340, 358]}
+		label="The app goes offline. It reads the signed token stored on the device, verifies the Ed25519 signature against the public key in its bundle, and stays unlocked: decision allow, reason cached."
+	>
+		<div class="f-card of-app" data-f="app">
+			<div class="of-bar">
+				<span class="of-lights"><i></i><i></i><i></i></span>
+				<span class="of-name">Acme</span>
+				<span class="f-swap"
+					><span class="f-pill f-pill-off" data-f="off">Offline</span><span class="f-prop f-pill" data-f="on">Online</span></span
+				>
+			</div>
+			<div class="f-label of-head">SIGNED TOKEN ON THIS DEVICE</div>
+			<div class="f-mono of-token" data-f="token">
+				<div><span>status</span>active</div>
+				<div><span>device</span>this Mac</div>
+				<div><span>exp</span>in 6 days</div>
+				<div data-f="sig"><span>sig</span>9f3c…e21a</div>
+				<i class="of-scan f-prop" data-f="scan"></i>
+			</div>
+		</div>
+		<div class="of-steps">
+			<div class="f-card of-step" data-f="pub">
+				<span class="of-icon"
+					><svg viewBox="0 0 24 24" fill="none" stroke="#3f6b12" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+						><circle cx="7.5" cy="8" r="4"></circle><path d="M10.5 11 L20 20.5 M17 17.5 L19.5 15"></path></svg
+					></span
+				>
+				<span><b>Public key</b><span class="f-quiet">shipped inside the app</span></span>
+			</div>
+			<div class="f-card of-step" data-f="ok">
+				<span class="of-icon f-tick"
+					><svg viewBox="0 0 24 24" fill="none" stroke="#3f6b12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+						><path d="M5 12.5l4.5 4.5L19 7"></path></svg
+					></span
+				>
+				<span><b>Signature verified</b><span class="f-quiet">on the device, no request made</span></span>
+			</div>
+			<span class="f-chip of-verdict" data-f="verdict">decision: allow · reason: cached</span>
+		</div>
+	</Film>
+</div>
+<script>
+	import { ease, spring } from './engine';
+	import { film } from './player';
+
+	film('offline', (f) => {
+		const { compact } = f;
+		const app = f.spot('app');
+		const pill = f.spot('off');
+		const token = f.spot('token');
+		const pub = f.spot('pub');
+		const ok = f.spot('ok');
+		const verdict = f.spot('verdict');
+
+		// The app starts online; then the network goes.
+		f.during('on', 0, 900, 120);
+		f.from('off', { o: 0 }).to('off', 940, 140, { o: 1 });
+		// It turns to what it has: the token, and the key it shipped with.
+		f.show('pub', 1900, { y: 10, s: 0.97 });
+		f.from('scan', { o: 0, y: 0 })
+			.to('scan', 2500, 100, { o: 1 })
+			.to('scan', 2550, 900, { y: token.h - 4 }, ease.glide)
+			.to('scan', 3450, 140, { o: 0 });
+		f.show('ok', 3600, { y: 10, s: 0.97 }, 460, spring(0.3));
+		f.show('verdict', 4400, { y: 8, s: 0.82 }, 520, spring(0.45));
+
+		// A close-up never looks past the edge of the scene.
+		const frame = (x: number, y: number, w: number) => {
+			const h = (w * f.height) / f.width;
+			return {
+				x: Math.min(f.width - w / 2, Math.max(w / 2, x)),
+				y: Math.min(f.height - h / 2, Math.max(h / 2, y)),
+				w,
+			};
+		};
+		const all = frame(f.width / 2, f.height / 2, f.width);
+		f.shoot(
+			compact
+				? [
+						{ at: 0, ...frame(app.x, pill.y + 40, 290) },
+						{ at: 1700, ...frame(app.x, token.y + 60, 300), k: 18 },
+						{ at: 3400, ...frame(app.x, ok.y + 10, 300), k: 18 },
+						{ at: 4700, ...all, k: 22 },
+					]
+				: [
+						{ at: 0, ...frame(app.x, pill.y + 50, 430) },
+						{ at: 1700, ...frame(app.x + 90, app.y, 560), k: 18 },
+						{ at: 3400, ...frame(pub.x, (ok.y + verdict.y) / 2, 340), k: 18 },
+						{ at: 4700, ...all, k: 22 },
+					],
+		);
+	});
+</script>
+<style is:global>
+	.of-app { left: calc(16 * var(--u)); top: calc(16 * var(--u)); width: calc(322 * var(--u)); padding: 0 0 calc(14 * var(--u)); overflow: hidden; }
+	.of-bar { display: flex; align-items: center; gap: calc(9 * var(--u)); height: calc(36 * var(--u)); padding: 0 calc(12 * var(--u)); box-shadow: inset 0 calc(-0.8 * var(--u)) 0 rgb(26 26 25 / 0.08); background: var(--color-shell); }
+	.of-lights { display: flex; gap: calc(5 * var(--u)); }
+	.of-lights i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: rgb(26 26 25 / 0.14); }
+	.of-name { flex: 1; font-weight: 600; font-size: calc(12.5 * var(--u)); }
+	.of-head { margin: calc(13 * var(--u)) calc(14 * var(--u)) calc(7 * var(--u)); }
+	.of-token { position: relative; margin: 0 calc(14 * var(--u)); padding: calc(10 * var(--u)) calc(12 * var(--u)); border-radius: calc(9 * var(--u)); background: var(--color-coal); color: var(--color-bone); font-size: calc(11.5 * var(--u)); line-height: 1.75; overflow: hidden; }
+	.of-token span { display: inline-block; width: calc(62 * var(--u)); color: #8a8a82; }
+	.of-token [data-f="sig"] { color: var(--color-lime); }
+	.of-scan { position: absolute; left: 0; right: 0; top: 0; height: calc(3 * var(--u)); background: var(--color-lime); box-shadow: 0 0 calc(12 * var(--u)) var(--color-lime); }
+	.of-steps { left: calc(362 * var(--u)); top: calc(24 * var(--u)); width: calc(300 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(11 * var(--u)); }
+	.of-step { width: 100%; display: flex; align-items: center; gap: calc(11 * var(--u)); padding: calc(10 * var(--u)) calc(12 * var(--u)); }
+	.of-step b { display: block; font-weight: 600; font-size: calc(13 * var(--u)); }
+	.of-icon { display: grid; place-items: center; width: calc(32 * var(--u)); height: calc(32 * var(--u)); flex: none; border-radius: calc(8 * var(--u)); background: var(--color-chip); box-shadow: 0 0 0 calc(0.8 * var(--u)) var(--color-chip-line); }
+	.of-icon svg { width: calc(17 * var(--u)); height: calc(17 * var(--u)); }
+	.of-verdict { margin-top: calc(6 * var(--u)); }
+	/* Phones: the app above, the check beneath it. */
+	@container film (max-width: 599.9px) {
+		.of-app { left: calc(12 * var(--u)); top: calc(12 * var(--u)); width: calc(316 * var(--u)); }
+		.of-steps { left: calc(12 * var(--u)); top: calc(202 * var(--u)); width: calc(316 * var(--u)); gap: calc(8 * var(--u)); }
+		.of-verdict { margin-top: calc(2 * var(--u)); }
+	}
+</style>

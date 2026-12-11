@@ -1,0 +1,58 @@
+---
+// ABOUTME: Questions and answers: every topic from src/catalog/faq.ts with its answers open, a list of the topics at
+// ABOUTME: the top, and the same questions as FAQPage data for search engines.
+import { faqPage, topics } from '../catalog/faq';
+import { pageAt } from '../catalog/pages';
+import { SITE } from '../catalog/site';
+import Cta from '../components/Cta.astro';
+import Page from '../components/Page.astro';
+import Questions from '../components/Questions.astro';
+
+const page = pageAt('/faq');
+const shown = topics.flatMap((topic) => topic.questions);
+const crumbs = {
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Cool Beans', item: `${SITE}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Questions', item: `${SITE}/faq` },
+	],
+};
+---
+
+<Page title={page.title} description={page.description} jsonld={[crumbs, faqPage(shown)]}>
+	<section class="mx-auto max-w-[1180px] px-6 pt-14 pb-20 lg:px-10">
+		<h1 class="m-0 font-semibold text-[clamp(36px,4.6vw,52px)] leading-[1.04] tracking-[-0.03em]">
+			Questions and answers
+		</h1>
+		<p class="mt-4 mb-6 max-w-[620px] text-pretty text-[18px] text-smoke leading-[1.55]">
+			What Cool Beans costs, how seats and offline checks behave, and what running it yourself
+			involves. For how to build it in, see the <a
+				href="/docs"
+				class="font-semibold text-moss underline underline-offset-2">docs</a
+			>.
+		</p>
+		<nav aria-label="Topics" class="flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
+			{
+				topics.map((topic) => (
+					<a
+						href={`#${topic.id}`}
+						class="inline-flex min-h-11 items-center font-semibold text-moss hover:text-moss-dark"
+					>
+						{topic.title}
+					</a>
+				))
+			}
+		</nav>
+		{
+			topics.map((topic) => (
+				<div id={topic.id} class="scroll-mt-24 pt-10">
+					<h2 class="mt-0 mb-6 font-semibold text-[clamp(24px,2.6vw,30px)] leading-[1.15] tracking-[-0.02em]">
+						{topic.title}
+					</h2>
+					<Questions questions={topic.questions} />
+				</div>
+			))
+		}
+	</section>
+	<Cta />
+</Page>

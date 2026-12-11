@@ -1,6 +1,6 @@
 ---
 // ABOUTME: The integrations band: payments in, events out, and the compatibility story.
-// ABOUTME: LemonSqueezy is listed as what it is: an API-parity migration path, not a provider.
+// ABOUTME: Lemon Squeezy is listed as what it is: a migration path with matching API routes.
 
 const integrations = [
 	{
@@ -11,13 +11,13 @@ const integrations = [
 	},
 	{
 		title: 'PayPal',
-		body: 'Same lifecycle, second rail. PayPal orders and subscription events flow through the identical verified, exactly-once pipeline.',
+		body: 'Same lifecycle, second rail. PayPal orders and subscription events issue and revoke keys the way Stripe’s do, each event handled once.',
 		href: '/docs/payments',
 		badge: 'payments',
 	},
 	{
-		title: 'LemonSqueezy compatibility',
-		body: 'Built against LS licence keys? The /v1/licenses/* parity routes accept the same calls, so migrating is repointing a base URL, not a rewrite.',
+		title: 'Lemon Squeezy compatibility',
+		body: 'Built against Lemon Squeezy licence keys? The /v1/licenses/* routes accept the same calls, so your app moves by changing its base URL.',
 		href: '/docs/migrate-from-lemonsqueezy',
 		badge: 'migration',
 	},
@@ -35,7 +35,7 @@ const integrations = [
 	},
 	{
 		title: 'Coding agents',
-		body: 'Every instance hosts an agent-readable integration guide (/v1/llms.txt) and a per-product brief. Point Claude Code or Cursor at it and the integration writes itself.',
+		body: 'Every instance hosts an agent-readable integration guide (/v1/llms.txt) and a per-product brief. Point Claude Code or Cursor at it and it has what it needs to wire the SDK in.',
 		href: '/docs/quickstart',
 		badge: 'ai-ready',
 	},
@@ -45,7 +45,7 @@ const integrations = [
 <section id="integrations" class="border-ink/7 border-t bg-paper">
 	<div class="mx-auto max-w-[1180px] px-6 py-22 lg:px-10">
 		<div class="mb-12 max-w-[640px]">
-			<div class="mb-3 font-semibold text-[14px] text-moss">Integrations</div>
+			
 			<h2 class="m-0 font-semibold text-[clamp(32px,4vw,44px)] leading-[1.08] tracking-[-0.025em]">
 				Plays well with your stack
 			</h2>

@@ -4,12 +4,14 @@
 	"version": "0.0.0",
 	"type": "module",
 	"scripts": {
-		"dev": "astro dev",
+		"dev": "astro dev --port 8813",
 		"build": "astro build",
-		"preview": "astro preview",
-		"lint": "biome check src/ --files-ignore-unknown=true",
+		"preview": "wrangler pages dev dist --port 8813",
+		"share": "astro build && node scripts/share-images.mjs",
+		"lint": "biome check src/ tests/ scripts/ --files-ignore-unknown=true",
 		"typecheck": "astro check",
-		"test": "vitest run --passWithNoTests",
+		"test": "vitest run",
+		"test:e2e": "playwright test",
 		"clean": "rm -rf dist .astro"
 	},
 	"dependencies": {
@@ -17,7 +19,9 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.10",
+		"@playwright/test": "^1.58.0",
 		"@tailwindcss/vite": "^4.3.3",
+		"@types/node": "^24.0.0",
 		"tailwindcss": "^4.3.3",
 		"typescript": "~6.0.3",
 		"vitest": "^4.1.10",

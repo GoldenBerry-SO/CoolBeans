@@ -47,6 +47,14 @@ jobs:
 
       - run: pnpm --filter @coolbeans/www build
 
+      # The site's own tests gate the deploy: the unit tests, then the browser tests against
+      # the build served the way Pages serves it (wrangler pages dev).
+      - run: pnpm --filter @coolbeans/www test
+
+      - run: pnpm --filter @coolbeans/www exec playwright install --with-deps chromium
+
+      - run: pnpm --filter @coolbeans/www test:e2e
+
       - if: env.CLOUDFLARE_API_TOKEN != ''
         uses: cloudflare/wrangler-action@v3
         with:

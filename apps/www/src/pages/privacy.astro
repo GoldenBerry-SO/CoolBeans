@@ -1,0 +1,179 @@
+---
+// ABOUTME: The privacy page: what this website and the hosted cloud store, who else handles it and for how long.
+// ABOUTME: Every statement follows the code in this repository (apps/api, apps/web, packages/db); see the comments.
+import { company } from '../catalog/company';
+import { pageAt } from '../catalog/pages';
+import { CLOUD, longDate, REPO, SITE } from '../catalog/site';
+import Page from '../components/Page.astro';
+
+const page = pageAt('/privacy');
+/** The day this text was last checked against the code. */
+const updated = '2026-12-11';
+const crumbs = {
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Cool Beans', item: `${SITE}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Privacy', item: `${SITE}/privacy` },
+	],
+};
+---
+
+<Page title={page.title} description={page.description} jsonld={crumbs}>
+	<article class="legal mx-auto max-w-[760px] px-6 pt-14 pb-24 lg:px-10">
+		<h1
+			class="m-0 font-semibold text-[clamp(34px,4.4vw,48px)] text-ink leading-[1.06] tracking-[-0.03em]"
+		>
+			Privacy
+		</h1>
+		<p>
+			Last updated <time datetime={updated}>{longDate(updated)}</time>.
+		</p>
+
+		<h2 id="short">The short version</h2>
+		<ul>
+			<li>This website sets no cookies and runs no analytics.</li>
+			<li>
+				The hosted cloud keeps what it needs to issue and check licences: your account email, your
+				buyers’ email addresses and the devices their keys are active on.
+			</li>
+			<li>A self-hosted Cool Beans sends us nothing.</li>
+		</ul>
+
+		<h2 id="who">Who we are</h2>
+		<p>
+			Cool Beans is made by {company.name}, a private limited company registered in Estonia
+			(registry code {company.registryCode}), at {company.address.join(', ')}. For this website
+			and for your account on the hosted cloud, the company is the data controller. Write to <a
+				href={`mailto:${company.email}`}>{company.email}</a
+			> about anything on this page.
+		</p>
+
+		<h2 id="website">This website</h2>
+		<!-- No analytics or third-party script in apps/www; fonts are served from public/fonts. -->
+		<p>
+			coolbeans.tools is a set of static pages. It sets no cookies, loads no analytics and asks
+			no other company for fonts or scripts. The pages are delivered by Cloudflare, which
+			receives your IP address and the address of the page you asked for in order to send it.
+		</p>
+
+		<h2 id="account">Your account on the cloud</h2>
+		<!-- admin_users, auth_codes, admin_sessions in packages/db/src/schema/admins.ts; apps/api/src/services/console-auth.ts. -->
+		<p>
+			When you sign up at <a href={CLOUD}>app.coolbeans.tools</a> we store your email address,
+			your name if you give one, and when you last signed in. Signing in uses a six-digit code
+			sent by email; we keep a hash of the code for the ten minutes it is valid. A session lasts
+			30 days and its token is kept in your browser’s local storage.
+		</p>
+		<!-- apps/web/src/components/shadcn/sidebar.tsx and apps/web/index.html. -->
+		<p>
+			The console sets one cookie, <code>sidebar_state</code>, which remembers for seven days
+			whether its sidebar is open. The console loads its typefaces from Google Fonts, so your
+			browser contacts Google when you open it.
+		</p>
+		<p>
+			If you subscribe to Cloud Pro, the payment runs through Stripe. Stripe holds the card
+			details; we hold the state of the subscription.
+		</p>
+
+		<h2 id="customers">Your customers’ data</h2>
+		<!-- purchases, licenses, activations, validation_seen, usage_counters in packages/db/src/schema. -->
+		<p>
+			When you sell with Cool Beans, the cloud stores data about your buyers on your behalf. You
+			decide what is collected and why; we process it to run the service. For each sale and
+			licence that is:
+		</p>
+		<ul>
+			<li>the buyer’s email address, which the key is sent to;</li>
+			<li>
+				the payment provider’s identifiers for the customer, the payment and the subscription,
+				with the amount and currency;
+			</li>
+			<li>the licence key, its kind, status and expiry;</li>
+			<li>
+				for each activation, the device name or identifier your app sends, and when it was
+				activated and last checked;
+			</li>
+			<li>which licences were checked on which day, and usage counts where you meter usage.</li>
+		</ul>
+		<!-- apps/api/src/middleware/rate-limit.ts; hono/logger with apps/api/src/http/redact.ts. -->
+		<p>
+			A licence check arrives with an IP address. We use it to limit request rates and hold it
+			for one minute; it is stored with no licence and written to no log. The request log
+			records the method, path, status and duration, with licence keys redacted.
+		</p>
+		<!-- apps/web/src/pages/Portal.tsx and apps/api/src/routes/v1/portal.ts. -->
+		<p>
+			Your buyers can open the customer portal with their licence key to see the devices holding
+			seats, free one, and have their keys sent again to the address that bought them.
+		</p>
+		<p>
+			If you are a buyer of software licensed with Cool Beans and want your data corrected or
+			removed, ask the company you bought from. They control it, and we act on their
+			instruction.
+		</p>
+
+		<h2 id="others">The companies we rely on</h2>
+		<ul>
+			<li>
+				<strong>Stripe.</strong> Sales run on your own Stripe account, connected through Stripe
+				Connect. Our own Stripe account bills Cloud Pro.
+			</li>
+			<li><strong>PayPal</strong>, when a product sells through it.</li>
+			<li>
+				<strong>An email delivery provider</strong>, which carries sign-in codes and key emails
+				and so sees the recipient’s address and the message.
+			</li>
+			<li><strong>Cloudflare</strong>, which delivers this website.</li>
+			<li><strong>Google Fonts</strong>, for the console’s typefaces, as described above.</li>
+		</ul>
+		<!-- apps/api/src/services/webhooks-out.ts. -->
+		<p>
+			If you set up outbound webhooks, we send licence events to the address you give, and each
+			event carries the buyer’s email address.
+		</p>
+		<p>We sell no data and show no advertising.</p>
+
+		<h2 id="retention">How long it is kept</h2>
+		<!-- apps/api/src/services/prune.ts. -->
+		<ul>
+			<li>
+				Records of payment provider events and of webhook deliveries are deleted after 30 days.
+			</li>
+			<li>
+				Licences, purchases and activations are kept while your account exists, because a
+				licence has to keep answering.
+			</li>
+			<li>The audit log of who did what in your account is kept for the life of the account.</li>
+		</ul>
+		<p>
+			You can export your licences from the console as CSV or JSON. To close an account and have
+			its data deleted, write to <a href={`mailto:${company.email}`}>{company.email}</a>.
+		</p>
+
+		<h2 id="self-hosting">Self-hosting</h2>
+		<p>
+			When you run Cool Beans yourself from <a href={REPO}>the repository</a>, everything above
+			lives on your own servers and you are responsible for it. The software sends nothing to us.
+		</p>
+
+		<h2 id="basis">Why we may process it</h2>
+		<p>
+			We process your account data to provide the service you signed up for (Article 6(1)(b)
+			GDPR), and request data to keep the service secure and available (Article 6(1)(f) GDPR).
+		</p>
+
+		<h2 id="rights">Your rights</h2>
+		<p>
+			Under the GDPR you have the right to access, correct, delete and export your personal
+			data, and to object to how it is used. Write to us and we will respond within 30 days.
+			You may also complain to a supervisory authority; ours is the Estonian Data Protection
+			Inspectorate (Andmekaitse Inspektsioon).
+		</p>
+
+		<h2 id="changes">Changes</h2>
+		<p>
+			When this page changes, the date at the top changes with it. Its history is public in the
+			repository.
+		</p>
+	</article>
+</Page>

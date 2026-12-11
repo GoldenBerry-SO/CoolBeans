@@ -1,0 +1,133 @@
+---
+// ABOUTME: The issuing film: a payment arrives, the key is issued and emailed, a Mac activates it and takes the first
+// ABOUTME: of three seats, and the check comes back validated. Follows the webhook path in docs/payments.
+import Film from './Film.astro';
+---
+
+<Film
+	name="issue"
+	title="a key from payment to validated"
+	length={6400}
+	wide={[680, 236]}
+	compact={[340, 362]}
+	label="A payment from dana@example.com arrives. Cool Beans issues the key ACME-A2B3-C4D5-E6F7-H8JK and emails it. Dana's MacBook Pro activates it, taking one of three seats, and the licence check comes back validated."
+>
+	<div class="f-card is-pay" data-f="pay">
+		<div class="is-row">
+			<span class="f-label">PAYMENT</span>
+			<span class="f-pill">Paid</span>
+		</div>
+		<div class="is-what">Acme Pro</div>
+		<div class="f-quiet">dana@example.com</div>
+		<div class="f-mono is-event">checkout.session.completed</div>
+	</div>
+	<div class="f-card is-card" data-f="card">
+		<div class="is-row">
+			<span class="is-product"><i></i>Acme</span>
+			<span class="f-pill" data-f="active">Active</span>
+		</div>
+		<div class="f-mono is-key">
+			<span data-f="g1">ACME</span><span data-f="g2">-A2B3</span><span data-f="g3">-C4D5</span><span
+				data-f="g4">-E6F7</span
+			><span data-f="g5">-H8JK</span>
+		</div>
+		<div class="f-quiet" data-f="mail">Perpetual · emailed to dana@example.com</div>
+		<div class="is-tiles">
+			<div class="f-tile">
+				<div class="f-label">SEATS</div>
+				<div class="f-mono is-figure">
+					<span class="f-swap"
+						><span data-f="seats1">1 / 3</span><span class="f-prop" data-f="seats0">0 / 3</span></span
+					>
+				</div>
+			</div>
+			<div class="f-tile is-device" data-f="device">
+				<span class="f-dot"></span>
+				<span>Dana’s MacBook Pro</span>
+				<span class="f-mono f-quiet">just now</span>
+			</div>
+		</div>
+	</div>
+	<span class="f-chip is-chip" data-f="chip"
+		><svg viewBox="0 0 24 24" fill="none" stroke="#c8ff4d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
+			><path d="M5 12.5l4.5 4.5L19 7"></path></svg
+		>validated</span
+	>
+</Film>
+<script>
+	import { spring } from './engine';
+	import { film } from './player';
+
+	film('issue', (f) => {
+		const { compact } = f;
+		const pay = f.spot('pay');
+		const card = f.spot('card');
+		const key = f.spot('g3');
+		const device = f.spot('device');
+
+		// The payment lands first; the licence does not exist yet.
+		f.show('pay', 250, { y: 14, s: 0.96 });
+		f.show('card', 1150, { y: 16, s: 0.97 });
+		// The key is issued, group by group, then emailed.
+		['g1', 'g2', 'g3', 'g4', 'g5'].forEach((group, i) => {
+			f.from(group, { o: 0 }).to(group, 1650 + i * 170, 90, { o: 1 });
+		});
+		f.from('active', { o: 0 }).to('active', 2550, 160, { o: 1 });
+		f.from('mail', { o: 0 }).to('mail', 2700, 200, { o: 1 });
+		// A Mac activates it: the device appears and the first seat is taken.
+		f.show('device', 3500, { x: 12, s: 0.97 }, 460, spring(0.25));
+		f.during('seats0', 0, 3600, 60);
+		f.from('seats1', { o: 0 }).to('seats1', 3640, 60, { o: 1 });
+		// The check comes back.
+		f.show('chip', 4450, { y: 10, s: 0.8 }, 520, spring(0.45));
+
+		// A close-up never looks past the edge of the scene.
+		const frame = (x: number, y: number, w: number) => {
+			const h = (w * f.height) / f.width;
+			return {
+				x: Math.min(f.width - w / 2, Math.max(w / 2, x)),
+				y: Math.min(f.height - h / 2, Math.max(h / 2, y)),
+				w,
+			};
+		};
+		const all = frame(f.width / 2, f.height / 2, f.width);
+		f.shoot(
+			compact
+				? [
+						{ at: 0, ...frame(pay.x, pay.y, 300) },
+						{ at: 1000, ...frame(card.x, key.y + 20, 300), k: 20 },
+						{ at: 3300, ...frame(card.x, device.y, 290), k: 18 },
+						{ at: 5000, ...all, k: 22 },
+					]
+				: [
+						{ at: 0, ...frame(pay.x + 90, pay.y, 460) },
+						{ at: 1000, ...frame(card.x, card.y, 500), k: 20 },
+						{ at: 3300, ...frame(card.x + 10, device.y, 460), k: 18 },
+						{ at: 5000, ...all, k: 22 },
+					],
+		);
+	});
+</script>
+<style is:global>
+	.is-pay { left: calc(16 * var(--u)); top: calc(46 * var(--u)); width: calc(206 * var(--u)); padding: calc(13 * var(--u)) calc(14 * var(--u)); display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
+	.is-row { display: flex; align-items: center; justify-content: space-between; }
+	.is-what { margin-top: calc(4 * var(--u)); font-size: calc(15 * var(--u)); font-weight: 600; }
+	.is-event { margin-top: calc(7 * var(--u)); padding-top: calc(8 * var(--u)); box-shadow: inset 0 calc(0.8 * var(--u)) 0 rgb(26 26 25 / 0.08); font-size: calc(9.5 * var(--u)); color: var(--color-moss); }
+	.is-card { left: calc(250 * var(--u)); top: calc(18 * var(--u)); width: calc(414 * var(--u)); padding: calc(15 * var(--u)) calc(16 * var(--u)); display: flex; flex-direction: column; gap: calc(6 * var(--u)); }
+	.is-product { display: flex; align-items: center; gap: calc(7 * var(--u)); font-weight: 600; }
+	.is-product i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: calc(2 * var(--u)); background: #e8863a; }
+	.is-key { margin-top: calc(4 * var(--u)); font-size: calc(19 * var(--u)); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+	.is-tiles { margin-top: calc(8 * var(--u)); display: grid; grid-template-columns: calc(92 * var(--u)) 1fr; gap: calc(9 * var(--u)); }
+	.is-figure { font-size: calc(15 * var(--u)); font-weight: 600; }
+	.is-device { display: flex; align-items: center; gap: calc(8 * var(--u)); font-size: calc(12 * var(--u)); }
+	.is-device > :nth-child(2) { flex: 1; white-space: nowrap; }
+	.is-chip { left: calc(540 * var(--u)); top: calc(190 * var(--u)); }
+	/* Phones: the payment above, the licence beneath it. */
+	@container film (max-width: 599.9px) {
+		.is-pay { left: calc(14 * var(--u)); top: calc(14 * var(--u)); width: calc(312 * var(--u)); }
+		.is-card { left: calc(14 * var(--u)); top: calc(138 * var(--u)); width: calc(312 * var(--u)); }
+		.is-key { font-size: calc(15.5 * var(--u)); }
+		.is-tiles { grid-template-columns: 1fr; }
+		.is-chip { left: calc(204 * var(--u)); top: calc(320 * var(--u)); }
+	}
+</style>

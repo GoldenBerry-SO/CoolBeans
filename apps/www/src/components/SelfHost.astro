@@ -1,22 +1,22 @@
 ---
-// ABOUTME: The open-source pitch: MIT badge, "Own your licensing" headline, and the
+// ABOUTME: The open-source pitch: the "Own your licensing" headline, and the
 // ABOUTME: copyable docker compose chip beside the GitHub button.
+import { REPO } from '../catalog/site';
 ---
 
-<section class="mx-auto max-w-[1180px] px-6 py-22 text-center lg:px-10">
-	<span
-		class="mb-5.5 inline-flex items-center gap-2 rounded-[20px] border border-chip-line bg-chip px-3.5 py-1.5 font-semibold text-[13px] text-moss"
-		>Open source · MIT core</span
-	>
+<section
+	id="selfhost"
+	class="mx-auto max-w-[1180px] scroll-mt-20 px-6 py-22 text-center lg:px-10"
+>
+	
 	<h2
 		class="mx-auto my-0 max-w-[760px] text-balance font-semibold text-[clamp(30px,3.8vw,44px)] text-ink leading-[1.1] tracking-[-0.022em]"
 	>
-		Own your licensing. Literally.
+		Own your licensing
 	</h2>
 	<p class="mx-auto mt-4.5 mb-0 max-w-[600px] text-[18px] text-smoke leading-[1.55]">
-		Your license layer should not be a black box you rent. CoolBeans is open source, so you can
-		read the code, run it on your own box, and keep every key and customer record on
-		infrastructure you control.
+		Cool Beans is open source under the MIT licence. Read the code, run it on your own box,
+		and keep every key and customer record on infrastructure you control.
 	</p>
 	<div class="mt-7.5 flex flex-wrap items-center justify-center gap-3">
 		<button
@@ -43,7 +43,7 @@
 			></button
 		>
 		<a
-			href="https://github.com/GoldenBerry-SO/coolbeans"
+			href={REPO}
 			class="inline-flex items-center gap-[7px] rounded-[10px] bg-ink px-4.5 py-3 font-semibold text-[15px] text-white hover:bg-black"
 			>View on GitHub<svg
 				width="15"

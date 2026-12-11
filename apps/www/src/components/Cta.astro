@@ -1,6 +1,7 @@
 ---
 // ABOUTME: The closing two-card CTA: cloud start versus self-host, on the paper band.
 // ABOUTME: "Free while you're small" is the Free-plan promise from PRD §7; keep them in step.
+import { CLOUD } from '../catalog/site';
 ---
 
 <section class="border-ink/7 border-t bg-paper">
@@ -33,11 +34,12 @@
 				</div>
 				<h3 class="mt-0 mb-1.5 font-semibold text-[20px]">Start on the cloud</h3>
 				<p class="mt-0 mb-5 text-[15px] text-smoke leading-normal">
-					Create a product, connect Stripe, and issue your first key in ten minutes. We run it
+					Create a product, connect Stripe, and issue your first key. We run it
 					for you.
 				</p>
 				<a
-					href="https://app.coolbeans.tools"
+					href={CLOUD}
+					data-cta
 					class="inline-flex items-center gap-[7px] rounded-[10px] border border-lime-deep bg-lime px-4.5 py-[11px] font-semibold text-[15px] text-ink hover:bg-lime-hover"
 					>Start free<svg
 						width="15"
@@ -51,7 +53,7 @@
 					></a
 				>
 			</div>
-			<div id="selfhost" class="rounded-2xl border border-ink/10 bg-white p-7">
+			<div class="rounded-2xl border border-ink/10 bg-white p-7">
 				<div class="mb-4 inline-flex size-10 items-center justify-center rounded-[10px] bg-ink">
 					<svg
 						width="20"
@@ -71,8 +73,7 @@
 				</div>
 				<h3 class="mt-0 mb-1.5 font-semibold text-[20px]">Self-host it</h3>
 				<p class="mt-0 mb-5 text-[15px] text-smoke leading-normal">
-					One compose file and a Postgres URL. Your keys and customer data never leave your
-					infrastructure.
+					One compose file and a Postgres URL. Your keys and customer data stay on your infrastructure.
 				</p>
 				<a
 					href="/docs/self-hosting"

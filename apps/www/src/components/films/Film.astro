@@ -1,0 +1,74 @@
+---
+// ABOUTME: The stage every film shares: a framed scene, one pointer and quiet playback controls.
+// ABOUTME: Scenes draw the finished result in CSS, so it stands alone without motion or JavaScript.
+import './films.css';
+
+interface Props {
+	name: string;
+	/** Names the film in its controls. */
+	title: string;
+	/** What happens, for people who can't see it. */
+	label: string;
+	/** Milliseconds. Seven seconds is the limit. */
+	length: number;
+	/** Frame size in scene units, with room and on phones. */
+	wide: [number, number];
+	compact: [number, number];
+}
+const { name, title, label, length, wide, compact } = Astro.props;
+---
+
+<div
+	class="film"
+	data-film={name}
+	data-title={title}
+	data-length={length}
+	data-state="fresh"
+	style={`--ww:${wide[0]};--wh:${wide[1]};--cw:${compact[0]};--ch:${compact[1]}`}
+>
+	<div class="film-stage" data-stage role="img" aria-label={label}>
+		<div class="film-world" data-world aria-hidden="true">
+			<slot />
+			<span class="f-pointer" data-f="pointer"
+				><span data-f="pointer-tip"
+					><i data-f="ring"></i><svg viewBox="0 0 25 31" fill="none"
+						><path
+							d="M3 2v23l6-5 4 9 4-2-4-9h8L3 2Z"
+							fill="#1a1a19"
+							stroke="#ffffff"
+							stroke-width="2"
+							stroke-linejoin="round"></path></svg
+					></span
+				></span
+			>
+		</div>
+	</div>
+	<div class="film-controls">
+		<button type="button" data-play aria-label={`Play: ${title}`}>
+			<svg class="film-icon-play" viewBox="0 0 16 16" aria-hidden="true"
+				><path d="M4.5 2.6v10.8L13 8z"></path></svg
+			>
+			<svg class="film-icon-pause" viewBox="0 0 16 16" aria-hidden="true"
+				><path d="M4.2 3h2.6v10H4.2zM9.2 3h2.6v10H9.2z"></path></svg
+			>
+			<svg class="film-icon-replay" viewBox="0 0 16 16" aria-hidden="true"
+				><path
+					d="M3.2 8a4.9 4.9 0 1 0 1.6-3.6M4.6 1.8v2.9h2.9"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"></path></svg
+			>
+		</button>
+		<input
+			type="range"
+			min="0"
+			max={length}
+			step="50"
+			value="0"
+			data-scrub
+			aria-label={`Position: ${title}`}
+		/>
+	</div>
+</div>

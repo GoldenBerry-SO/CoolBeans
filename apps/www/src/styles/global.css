@@ -3,6 +3,44 @@
 
 @import 'tailwindcss';
 
+/* The site's type, served by the site: Instrument Sans (variable, 400 to 700) and IBM Plex Mono. */
+/* Both are under the SIL Open Font License; the licence texts sit beside the files in public/fonts. */
+@font-face {
+	font-family: 'Instrument Sans';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Instrument Sans';
+	font-style: italic;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('/fonts/instrument-sans-latin-wght-italic.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'IBM Plex Mono';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'IBM Plex Mono';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'IBM Plex Mono';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('/fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+}
+
 @theme {
 	--font-sans: 'Instrument Sans', system-ui, sans-serif;
 	--font-mono: 'IBM Plex Mono', monospace;
@@ -38,16 +76,6 @@ html {
 	color: var(--color-ink);
 }
 
-@keyframes cbfloat {
-	0%,
-	100% {
-		transform: translateY(0);
-	}
-	50% {
-		transform: translateY(-7px);
-	}
-}
-
 @keyframes cbtoast {
 	from {
 		opacity: 0;
@@ -68,4 +96,124 @@ html {
 		opacity: 1;
 		transform: none;
 	}
+}
+
+/* Reduce Motion: entrances land at once and nothing scrolls by itself. */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+.skip-link {
+	position: absolute;
+	left: 12px;
+	top: -60px;
+	z-index: 70;
+	border-radius: 9px;
+	background: var(--color-ink);
+	padding: 10px 14px;
+	color: #fff;
+	font-weight: 600;
+	font-size: 14px;
+}
+.skip-link:focus {
+	top: 12px;
+}
+
+/* The comparison table, on a comparison page and on the hub. */
+.compare :is(th, td) {
+	padding: 13px 14px 13px 0;
+	border-top: 1px solid rgb(26 26 25 / 0.1);
+	vertical-align: top;
+	text-align: left;
+}
+.compare thead th {
+	border-top: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+.compare tbody th {
+	font-weight: 600;
+	color: var(--color-ink);
+}
+.compare td {
+	color: var(--color-smoke);
+}
+.compare td.ours {
+	color: var(--color-ink);
+}
+/* Phones: each feature becomes a block, with the two products named under it. */
+@media (max-width: 639.9px) {
+	.compare.stack thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.compare.stack :is(tbody, tr, th, td) {
+		display: block;
+		width: auto;
+	}
+	.compare.stack tbody tr {
+		padding: 14px 0;
+		border-top: 1px solid rgb(26 26 25 / 0.1);
+	}
+	.compare.stack tbody :is(th, td) {
+		padding: 0;
+		border: 0;
+	}
+	.compare.stack td {
+		margin-top: 8px;
+	}
+	.compare.stack td::before {
+		content: attr(data-app);
+		display: block;
+		font-size: 12.5px;
+		font-weight: 600;
+		color: var(--color-fog);
+	}
+}
+
+/* Long-form pages outside the docs: privacy and the imprint. */
+.legal h2 {
+	margin: 2.2em 0 0.5em;
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	line-height: 1.25;
+}
+.legal :is(p, li, dd, dt) {
+	font-size: 16px;
+	line-height: 1.65;
+	color: var(--color-slate-warm);
+}
+.legal p {
+	margin: 0.7em 0;
+}
+.legal ul {
+	margin: 0.7em 0;
+	padding-left: 1.3em;
+	list-style: disc;
+}
+.legal li {
+	margin: 0.3em 0;
+}
+.legal a {
+	color: var(--color-moss);
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+.legal strong {
+	color: var(--color-ink);
+	font-weight: 600;
 }

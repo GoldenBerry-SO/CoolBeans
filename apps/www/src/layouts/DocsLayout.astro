@@ -2,6 +2,8 @@
 // ABOUTME: Docs shell: the site header, a fixed sidebar of every docs page, and prose styling
 // ABOUTME: for the markdown body. Markdown pages opt in via `layout:` frontmatter.
 
+import { docs, docsSections, pageAt } from '../catalog/pages';
+import { SITE } from '../catalog/site';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Layout from './Layout.astro';
@@ -12,65 +14,90 @@ interface Props {
 }
 
 const { frontmatter } = Astro.props;
-const current = Astro.url.pathname.replace(/\/$/, '') || '/docs';
-
-const nav = [
-	{
-		title: 'Start here',
-		pages: [
-			['/docs', 'What Cool Beans is'],
-			['/docs/quickstart', 'Quickstart'],
-			['/docs/self-hosting', 'Self-hosting'],
-		],
-	},
-	{
-		title: 'Libraries',
-		pages: [
-			['/docs/sdk-typescript', 'TypeScript SDK'],
-			['/docs/sdk-swift', 'Swift SDK'],
-			['/docs/cli', 'beans CLI'],
-			['/docs/http-api', 'HTTP API'],
-		],
-	},
-	{
-		title: 'Selling & events',
-		pages: [
-			['/docs/payments', 'Payments'],
-			['/docs/webhooks', 'Outbound webhooks'],
-			['/docs/offline', 'Offline & air-gapped'],
-			['/docs/migrate-from-lemonsqueezy', 'Migrate from LemonSqueezy'],
-		],
-	},
-];
+const current =
+	Astro.url.pathname
+		.replace(/\/index\.html$/, '')
+		.replace(/\.html$/, '')
+		.replace(/\/$/, '') || '/docs';
+// The title and description search results show come from the registry, as on every other page.
+const entry = pageAt(current);
+const nav = docsSections.map((title) => ({
+	title,
+	pages: docs.filter((page) => page.section === title),
+}));
+const crumbs = {
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Cool Beans', item: `${SITE}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Docs', item: `${SITE}/docs` },
+		...(current === '/docs'
+			? []
+			: [{ '@type': 'ListItem', position: 3, name: frontmatter.title, item: `${SITE}${current}` }]),
+	],
+};
+const linkClass = (href: string) =>
+	`block rounded-lg px-2.5 py-1.5 text-[14px] no-underline ${
+		current === href
+			? 'bg-chip font-semibold text-moss'
+			: 'text-slate-warm hover:bg-ink/4 hover:text-ink'
+	}`;
 ---
 
-<Layout
-	title={`${frontmatter.title} · Cool Beans docs`}
-	description={frontmatter.description}
-	path={current}
->
+<Layout title={entry.title} description={entry.description} jsonld={crumbs}>
 	<Header />
-	<div class="mx-auto flex max-w-[1180px] gap-10 px-6 py-10 lg:px-10">
-		<aside class="hidden w-[220px] flex-none md:block">
-			<nav class="sticky top-24 flex flex-col gap-6">
+	<div class="mx-auto max-w-[1180px] px-6 pt-4 md:hidden">
+		<details data-menu class="group rounded-xl border border-ink/10 bg-paper">
+			<summary
+				class="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 font-semibold text-[15px] text-ink [&::-webkit-details-marker]:hidden"
+			>
+				Docs pages
+				<svg
+					width="14"
+					height="14"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.2"
+					class="transition-transform group-open:rotate-180"
+					aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg
+				>
+			</summary>
+			<nav aria-label="Docs pages" class="flex flex-col gap-4 px-2 pb-3">
 				{
 					nav.map((group) => (
 						<div>
-							<div class="mb-2 font-semibold text-[12px] text-ash uppercase tracking-wide">
-								{group.title}
-							</div>
+							<div class="mb-1 px-2.5 font-semibold text-[12px] text-fog">{group.title}</div>
+							{group.pages.map((page) => (
+								<a
+									href={page.path}
+									aria-current={current === page.path ? 'page' : undefined}
+									class={`flex min-h-11 items-center ${linkClass(page.path)}`}
+								>
+									{page.label}
+								</a>
+							))}
+						</div>
+					))
+				}
+			</nav>
+		</details>
+	</div>
+	<div class="mx-auto flex max-w-[1180px] gap-10 px-6 py-10 lg:px-10">
+		<aside class="hidden w-[220px] flex-none md:block">
+			<nav aria-label="Docs" class="sticky top-24 flex flex-col gap-6">
+				{
+					nav.map((group) => (
+						<div>
+							<div class="mb-2 font-semibold text-[12px] text-fog">{group.title}</div>
 							<ul class="m-0 flex list-none flex-col gap-0.5 p-0">
-								{group.pages.map(([href, label]) => (
+								{group.pages.map((page) => (
 									<li>
 										<a
-											href={href}
-											class={`block rounded-lg px-2.5 py-1.5 text-[14px] no-underline ${
-												current === href
-													? 'bg-chip font-semibold text-moss'
-													: 'text-slate-warm hover:bg-ink/4 hover:text-ink'
-											}`}
+											href={page.path}
+											aria-current={current === page.path ? 'page' : undefined}
+											class={linkClass(page.path)}
 										>
-											{label}
+											{page.label}
 										</a>
 									</li>
 								))}
@@ -80,7 +107,7 @@ const nav = [
 				}
 			</nav>
 		</aside>
-		<main class="docs-prose min-w-0 max-w-[760px] flex-1 pb-16">
+		<main id="main" tabindex="-1" class="docs-prose min-w-0 max-w-[760px] flex-1 pb-16">
 			<h1 class="mt-0 mb-2 font-semibold text-[34px] text-ink leading-[1.12] tracking-[-0.02em]">
 				{frontmatter.title}
 			</h1>
@@ -175,6 +202,16 @@ const nav = [
 		padding: 2px 0 2px 16px;
 		border-left: 3px solid var(--color-lime-deep);
 		color: var(--color-smoke);
+	}
+	/* Phones: a wide table scrolls inside itself and a long inline name wraps, so the page never does. */
+	@media (max-width: 767.9px) {
+		.docs-prose table {
+			display: block;
+			overflow-x: auto;
+		}
+		.docs-prose :not(pre) > code {
+			overflow-wrap: anywhere;
+		}
 	}
 	.docs-prose hr {
 		border: none;

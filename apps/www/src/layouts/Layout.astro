@@ -3,16 +3,66 @@
 // ABOUTME: tiny vanilla behaviours (nav dropdown, copy chips) every page reuses.
 
 import '../styles/global.css';
+import { company } from '../catalog/company';
+import { pricing } from '../catalog/pricing';
+import shareImages from '../catalog/shareImages.json';
+import { CLOUD, jsonLd, REPO, SITE } from '../catalog/site';
 
 interface Props {
 	title: string;
 	description: string;
-	/** Path for the canonical URL, e.g. "/" or "/docs/quickstart". */
-	path?: string;
+	/** The landing page: it describes the product, the site and its maker to search engines by itself. */
+	home?: boolean;
+	/** Kept out of search and shares: the 404. */
+	noindex?: boolean;
+	/** Structured data for this page, one entry or several. */
+	jsonld?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description, path = '/' } = Astro.props;
-const canonical = new URL(path, Astro.site ?? 'https://coolbeans.tools').toString();
+const { title, description, home = false, noindex = false, jsonld } = Astro.props;
+// The build writes file-style paths (/docs/quickstart.html, /index.html); the public address has neither.
+const path =
+	Astro.url.pathname
+		.replace(/\/index\.html$/, '/')
+		.replace(/\.html$/, '')
+		.replace(/(.)\/$/, '$1') || '/';
+const canonical = new URL(path, SITE).href;
+const drawn = (shareImages as Record<string, { image: string }>)[path]?.image;
+const imageUrl = new URL(drawn ?? '/og.png', SITE).href;
+const maker = `${SITE}/#organization`;
+const offer = (name: string, price: number) => ({
+	'@type': 'Offer',
+	name,
+	price: String(price),
+	priceCurrency: 'USD',
+});
+const graph: Record<string, unknown>[] = home
+	? [
+			{
+				'@type': 'SoftwareApplication',
+				name: 'Cool Beans',
+				applicationCategory: 'DeveloperApplication',
+				description,
+				url: `${SITE}/`,
+				image: imageUrl,
+				license: `${REPO}/blob/main/LICENSE`,
+				offers: [
+					offer('Self-host', 0),
+					offer('Cloud Free', 0),
+					{ ...offer('Cloud Pro', pricing.proYearlyUsd), url: CLOUD },
+				],
+				publisher: { '@id': maker },
+			},
+			{ '@type': 'WebSite', name: 'Cool Beans', url: `${SITE}/` },
+			{
+				'@type': 'Organization',
+				'@id': maker,
+				name: company.name,
+				url: 'https://goldenberry.so',
+				logo: `${SITE}/cool-beans-icon.png`,
+			},
+		]
+	: [jsonld ?? []].flat();
 ---
 
 <!doctype html>
@@ -24,76 +74,52 @@ const canonical = new URL(path, Astro.site ?? 'https://coolbeans.tools').toStrin
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
+		{noindex && <meta name="robots" content="noindex" />}
+		<meta name="theme-color" content="#ffffff" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Cool Beans" />
+		<meta property="og:locale" content="en_GB" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
-		<meta property="og:image" content={new URL('/cool-beans-icon.png', canonical).toString()} />
-		<meta name="twitter:card" content="summary" />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={title} />
+		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<meta name="twitter:image" content={imageUrl} />
+		<meta name="twitter:image:alt" content={title} />
+		{
+			graph.length > 0 && (
+				<script type="application/ld+json" set:html={jsonLd({ '@graph': graph })} />
+			)
+		}
+		<link rel="sitemap" href="/sitemap.xml" />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-			rel="stylesheet"
+			rel="preload"
+			href="/fonts/instrument-sans-latin-wght-normal.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
 		/>
+		<script src="../scripts/canonical-host.ts"></script>
 	</head>
 	<body
 		class="overflow-x-hidden bg-white font-sans text-[16px] text-ink antialiased leading-normal"
 	>
+		<a href="#main" class="skip-link">Skip to content</a>
 		<slot />
 
 		<div
 			data-toast
 			hidden
+			role="status"
 			class="fixed bottom-7 left-1/2 z-60 -translate-x-1/2 animate-[cbtoast_.25s_ease] rounded-[10px] bg-ink px-4.5 py-[11px] font-medium text-[13px] text-white shadow-[0_8px_30px_rgba(0,0,0,0.22)]"
 		>
 		</div>
 
-		<script>
-			// Shared page behaviours: toast, copy chips, and the nav dropdown. The code-tab
-			// logic lives on the landing page, the only place tabs exist.
-			const toastEl = document.querySelector<HTMLElement>('[data-toast]');
-			let toastTimer: ReturnType<typeof setTimeout> | undefined;
-			function toast(message: string) {
-				if (!toastEl) return;
-				toastEl.textContent = message;
-				toastEl.hidden = false;
-				clearTimeout(toastTimer);
-				toastTimer = setTimeout(() => {
-					toastEl.hidden = true;
-				}, 1900);
-			}
-			(window as { __cbToast?: (m: string) => void }).__cbToast = toast;
-
-			for (const el of document.querySelectorAll<HTMLElement>('[data-copy]')) {
-				el.addEventListener('click', () => {
-					const text = el.dataset.copy ?? '';
-					navigator.clipboard?.writeText(text).catch(() => {});
-					toast(el.dataset.copyToast ?? 'Copied.');
-				});
-			}
-
-			const navToggle = document.querySelector<HTMLElement>('[data-nav-toggle]');
-			const navMenu = document.querySelector<HTMLElement>('[data-nav-menu]');
-			function setNav(open: boolean) {
-				if (!navToggle || !navMenu) return;
-				navMenu.hidden = !open;
-				if (open) navToggle.dataset.open = '';
-				else delete navToggle.dataset.open;
-			}
-			navToggle?.addEventListener('click', (e) => {
-				e.stopPropagation();
-				setNav(navMenu ? navMenu.hidden === true : false);
-			});
-			document.addEventListener('click', (e) => {
-				if (navMenu && !navMenu.hidden && !navMenu.contains(e.target as Node)) setNav(false);
-			});
-			for (const link of document.querySelectorAll('[data-nav-close]')) {
-				link.addEventListener('click', () => setNav(false));
-			}
-		</script>
+		<script src="../scripts/site.ts"></script>
 	</body>
 </html>

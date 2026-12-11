@@ -1,11 +1,19 @@
 # ABOUTME: Cloudflare Pages headers — immutable caching for hashed assets, basic hardening.
 # ABOUTME: Astro fingerprints everything under /_astro/, so a year of immutable is safe.
+# The policy names what the pages load: scripts, fonts and images from the site itself (every
+# script is an external file, see astro.config.mjs), styles from the site and inline (components
+# set a few as attributes), and no frame around any page.
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /*
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'

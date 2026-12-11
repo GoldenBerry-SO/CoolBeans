@@ -1,0 +1,45 @@
+---
+// ABOUTME: The guides page: every guide from src/catalog/guides.ts with what it covers, each leading to its own page.
+// ABOUTME: The list is the same one the footer and the sitemap read.
+import { guides } from '../../catalog/guides';
+import { pageAt } from '../../catalog/pages';
+import { SITE } from '../../catalog/site';
+import Cta from '../../components/Cta.astro';
+import Page from '../../components/Page.astro';
+
+const entry = pageAt('/guides');
+const crumbs = {
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Cool Beans', item: `${SITE}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE}/guides` },
+	],
+};
+---
+
+<Page title={entry.title} description={entry.description} jsonld={crumbs}>
+	<section class="mx-auto max-w-[1180px] px-6 pt-14 pb-20 lg:px-10">
+		<h1 class="m-0 font-semibold text-[clamp(36px,4.6vw,52px)] leading-[1.04] tracking-[-0.03em]">
+			Guides to licensing software
+		</h1>
+		<p class="mt-4 mb-0 max-w-[640px] text-pretty text-[18px] text-smoke leading-[1.55]">
+			Each guide starts with the tools you already have, Stripe, Node, OpenSSL, Xcode or Electron,
+			and their makers’ own documentation. Then it shows the same job done with Cool Beans.
+		</p>
+		<ul id="all" class="mt-10 mb-0 grid list-none gap-5 p-0 md:grid-cols-2">
+			{
+				guides.map((guide) => (
+					<li class="rounded-[14px] border border-ink/9 bg-white p-6 hover:border-ink/25">
+						<h2 class="m-0 font-semibold text-[19px] leading-[1.3]">
+							<a href={guide.path} class="text-ink no-underline hover:text-moss">
+								{guide.heading}
+							</a>
+						</h2>
+						<p class="mt-2 mb-0 text-[15px] text-smoke leading-[1.55]">{guide.description}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+	<Cta />
+</Page>

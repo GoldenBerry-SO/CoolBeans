@@ -109,7 +109,7 @@ in client code. `if (plan === 'Pro')` breaks the day somebody renames a tier.
   makes an instance "cloud".
 
 It's also a drop-in for the Lemon Squeezy License API, so existing clients migrate with a base-URL
-change. See [Migrating from LemonSqueezy](/docs/migrate-from-lemonsqueezy).
+change. See [Migrating from Lemon Squeezy](/docs/migrate-from-lemonsqueezy).
 
 ## Next
 

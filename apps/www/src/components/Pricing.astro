@@ -2,6 +2,9 @@
 // ABOUTME: The real pricing table, kept in step with PRD §7: three columns, no asterisks.
 // ABOUTME: Free's caps are stated plainly; caps gate creation only, never existing licences.
 
+import { pricing, proPrice } from '../catalog/pricing';
+import { CLOUD } from '../catalog/site';
+
 const tiers = [
 	{
 		name: 'Self-host',
@@ -20,16 +23,16 @@ const tiers = [
 		price: '$0',
 		sub: 'while you’re small',
 		bullets: [
-			'1 product',
-			'500 active licences',
+			`${pricing.freeProducts} product`,
+			`${pricing.freeLicences} active licences`,
 			'Unlimited validations',
 			'Hitting a cap never disables an issued licence',
 		],
-		cta: { label: 'Start free', href: 'https://app.coolbeans.tools', primary: true },
+		cta: { label: 'Start free', href: CLOUD, primary: true },
 	},
 	{
 		name: 'Cloud Pro',
-		price: '$99',
+		price: proPrice,
 		sub: 'per year, flat',
 		bullets: [
 			'Unlimited products and licences',
@@ -37,7 +40,7 @@ const tiers = [
 			'Same flat price at any scale',
 			'Email support',
 		],
-		cta: { label: 'Upgrade in the console', href: 'https://app.coolbeans.tools', primary: false },
+		cta: { label: 'Upgrade in the console', href: CLOUD, primary: false },
 	},
 ];
 ---
@@ -45,13 +48,14 @@ const tiers = [
 <section id="pricing" class="border-ink/7 border-t">
 	<div class="mx-auto max-w-[1180px] px-6 py-22 lg:px-10">
 		<div class="mx-auto mb-12 max-w-[640px] text-center">
-			<div class="mb-3 font-semibold text-[14px] text-moss">Pricing</div>
+			
 			<h2 class="m-0 font-semibold text-[clamp(32px,4vw,44px)] leading-[1.08] tracking-[-0.025em]">
-				Your growth is not our upsell
+				One flat price at any scale
 			</h2>
 			<p class="mt-4 mb-0 text-[17px] text-smoke leading-[1.55]">
-				We don’t charge per licence. Sell ten keys or ten thousand on the same flat price, or
-				run the whole thing yourself for nothing.
+				Sell ten keys or ten thousand on the same flat price, or
+				run the whole thing yourself for free. You are the seller, on your own Stripe or PayPal
+					account.
 			</p>
 		</div>
 		<div class="mx-auto grid max-w-[980px] gap-5 md:grid-cols-3">

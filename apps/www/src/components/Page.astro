@@ -1,0 +1,21 @@
+---
+// ABOUTME: The frame of every page that is not the landing page or a docs page: the header, the main
+// ABOUTME: landmark the skip link jumps to, and the footer, around whatever the page puts in the slot.
+import Layout from '../layouts/Layout.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	noindex?: boolean;
+	jsonld?: Record<string, unknown> | Record<string, unknown>[];
+}
+const props = Astro.props;
+---
+
+<Layout {...props}>
+	<Header />
+	<main id="main" tabindex="-1"><slot /></main>
+	<Footer />
+</Layout>

@@ -31,12 +31,12 @@ const crumbs = {
 				class="font-semibold text-moss underline underline-offset-2">docs</a
 			>.
 		</p>
-		<nav aria-label="Topics" class="flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
+		<nav aria-label="Topics" class="flex flex-wrap gap-2 text-[14.5px]">
 			{
 				topics.map((topic) => (
 					<a
 						href={`#${topic.id}`}
-						class="inline-flex min-h-11 items-center font-semibold text-moss hover:text-moss-dark"
+						class="inline-flex min-h-11 items-center rounded-full border border-chip-line bg-chip px-4 font-semibold text-moss hover:border-moss/40 hover:text-moss-dark"
 					>
 						{topic.title}
 					</a>
@@ -45,11 +45,14 @@ const crumbs = {
 		</nav>
 		{
 			topics.map((topic) => (
-				<div id={topic.id} class="scroll-mt-24 pt-10">
-					<h2 class="mt-0 mb-6 font-semibold text-[clamp(24px,2.6vw,30px)] leading-[1.15] tracking-[-0.02em]">
+				<div
+					id={topic.id}
+					class="mt-12 grid scroll-mt-24 gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.4fr)]"
+				>
+					<h2 class="m-0 font-semibold text-[clamp(26px,3vw,34px)] leading-[1.1] tracking-[-0.025em] lg:sticky lg:top-24 lg:self-start lg:pt-5">
 						{topic.title}
 					</h2>
-					<Questions questions={topic.questions} />
+					<Questions questions={topic.questions} single />
 				</div>
 			))
 		}

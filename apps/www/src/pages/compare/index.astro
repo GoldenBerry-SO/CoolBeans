@@ -1,6 +1,6 @@
 ---
-// ABOUTME: The comparison page: Cool Beans beside every product in src/catalog/alternatives.ts on the questions that
-// ABOUTME: decide between them, each name leading to its own page with the full table and the sources.
+// ABOUTME: The comparison page: a card per product in src/catalog/alternatives.ts leading to its own page, then Cool
+// ABOUTME: Beans beside all of them in one table on the questions that decide between them.
 import { alternatives, type FeatureId, features } from '../../catalog/alternatives';
 import { pageAt } from '../../catalog/pages';
 import { longDate, SITE } from '../../catalog/site';
@@ -25,7 +25,7 @@ const crumbs = {
 ---
 
 <Page title={entry.title} description={entry.description} jsonld={crumbs}>
-	<section class="mx-auto max-w-[1180px] px-6 pt-14 pb-20 lg:px-10">
+	<section class="mx-auto max-w-[1180px] px-6 pt-14 pb-16 lg:px-10">
 		<h1 class="m-0 font-semibold text-[clamp(36px,4.6vw,52px)] leading-[1.04] tracking-[-0.03em]">
 			Software licensing services compared
 		</h1>
@@ -34,8 +34,46 @@ const crumbs = {
 			opens the full comparison, with the maker’s own pages behind every line and a plain account
 			of when that product is the better choice.
 		</p>
-		<div id="all" class="mt-10 overflow-x-auto">
-			<table class="compare w-full min-w-[920px] border-collapse text-[14px] leading-[1.45]">
+		<ul id="apps" class="mt-10 mb-0 grid list-none gap-5 p-0 md:grid-cols-2 lg:grid-cols-3">
+			{
+				alternatives.map((app) => (
+					<li class="group relative rounded-[14px] border border-ink/9 bg-white p-6 transition-colors hover:border-ink/25">
+						<div class="flex items-start justify-between gap-3">
+							<h2 class="m-0 font-semibold text-[19px] leading-[1.3]">
+								<a
+									href={app.path}
+									class="text-ink no-underline after:absolute after:inset-0 after:rounded-[14px] group-hover:text-moss"
+								>
+									{app.heading}
+								</a>
+							</h2>
+							<svg
+								width="16"
+								height="16"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.2"
+								stroke-linecap="round"
+								aria-hidden="true"
+								class="mt-1 shrink-0 text-ash transition-transform group-hover:translate-x-0.5 group-hover:text-moss"
+							>
+								<path d="M5 12h14M13 6l6 6-6 6" />
+							</svg>
+						</div>
+						<p class="mt-2 mb-0 text-[15px] text-smoke leading-[1.55]">{app.lead}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+	<section class="border-ink/7 border-t bg-paper">
+		<div class="mx-auto max-w-[1180px] px-6 py-16 lg:px-10">
+			<h2 class="m-0 font-semibold text-[clamp(26px,3vw,34px)] leading-[1.1] tracking-[-0.025em]">
+				Side by side
+			</h2>
+			<div id="all" class="mt-8 overflow-x-auto rounded-[14px] border border-ink/9 bg-white">
+			<table class="compare pinned w-full min-w-[920px] border-collapse text-[14px] leading-[1.45]">
 				<thead>
 					<tr>
 						<th scope="col"><span class="sr-only">Product</span></th>
@@ -43,14 +81,14 @@ const crumbs = {
 					</tr>
 				</thead>
 				<tbody>
-					<tr data-app="cool-beans" class="bg-chip/60">
-						<th scope="row" class="pl-3">Cool Beans</th>
+					<tr data-app="cool-beans" class="ours">
+						<th scope="row">Cool Beans</th>
 						{columns.map((column) => <td class="ours">{column.ours}</td>)}
 					</tr>
 					{
 						alternatives.map((app) => (
 							<tr data-app={app.id}>
-								<th scope="row" class="whitespace-nowrap pl-3">
+								<th scope="row" class="whitespace-nowrap">
 									<a
 										href={app.path}
 										class="inline-flex min-h-11 items-center font-semibold text-moss underline underline-offset-4 hover:text-moss-dark"
@@ -66,12 +104,13 @@ const crumbs = {
 					}
 				</tbody>
 			</table>
-		</div>
-		<p class="mt-4 mb-0 text-[13.5px] text-fog leading-[1.6]">
-			Each product as its maker describes it, read on <time datetime={checked}
+			</div>
+			<p class="mt-4 mb-0 text-[13.5px] text-fog leading-[1.6]">
+				Each product as its maker describes it, read on <time datetime={checked}
 				>{longDate(checked)}</time
 			>. “Not stated” means the maker’s pages say nothing either way.
-		</p>
+			</p>
+		</div>
 	</section>
 	<Cta />
 </Page>

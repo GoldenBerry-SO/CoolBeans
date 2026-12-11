@@ -240,6 +240,8 @@ for (const app of alternatives) {
 		await expect(page.locator('#compare thead th')).toHaveText(['Feature', 'Cool Beans', app.name]);
 		await expect(page.locator('#choose li')).toHaveText(app.choose);
 		await expect(page.locator('#fit')).toContainText(app.fit);
+		// The two cases sit side by side as a pair of panels.
+		await expect(page.locator('#verdict > div')).toHaveCount(2);
 		await expect(page.locator('#notice')).toHaveCount(app.notice ? 1 : 0);
 		expect(await hrefs(page, '#sources a')).toEqual(app.sources.map((source) => source.href));
 		await expect(page.locator('[data-checked]')).toHaveAttribute('datetime', app.checked);
@@ -265,6 +267,11 @@ test('the guides page and the comparison page lead to every one of theirs', asyn
 	await page.goto('/guides');
 	expect(await hrefs(page, 'main #all a')).toEqual(guides.map((guide) => guide.path));
 	await page.goto('/compare');
+	// One card per product, its name the link to its page.
+	await expect(page.locator('main #apps li h2 a')).toHaveText(
+		alternatives.map((app) => app.heading),
+	);
+	expect(await hrefs(page, 'main #apps a')).toEqual(alternatives.map((app) => app.path));
 	// One row per product, and the same answers its own page gives.
 	const rows = page.locator('main #all tbody tr');
 	await expect(rows).toHaveCount(alternatives.length + 1);

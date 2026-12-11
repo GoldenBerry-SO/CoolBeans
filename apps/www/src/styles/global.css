@@ -150,6 +150,49 @@ html {
 .compare td.ours {
 	color: var(--color-ink);
 }
+/* The hub's table is wider than a phone and scrolls sideways: the product names stay at the left edge, */
+/* so every cell that scrolls past still says whose it is. A row's colour is opaque for the same reason. */
+.compare.pinned tbody tr {
+	background: #fff;
+}
+.compare.pinned tbody tr.ours {
+	background: color-mix(in srgb, var(--color-chip) 60%, #fff);
+}
+.compare.pinned :is(th, td):first-child {
+	padding-left: 18px;
+}
+.compare.pinned :is(th, td):last-child {
+	padding-right: 18px;
+}
+.compare.pinned tbody th {
+	position: sticky;
+	left: 0;
+	z-index: 1;
+	background: inherit;
+}
+/* A comparison page, from a tablet up: the Cool Beans column is one tinted band from its name to the last row. */
+@media (min-width: 640px) {
+	.compare.versus {
+		border-collapse: separate;
+		border-spacing: 0;
+	}
+	.compare.versus :is(th, td) {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+	.compare.versus :is(th, td):first-child {
+		padding-left: 0;
+	}
+	.compare.versus :is(td.ours, thead th:nth-child(2)) {
+		background: color-mix(in srgb, var(--color-chip) 60%, #fff);
+	}
+	.compare.versus thead th:nth-child(2) {
+		border-radius: 12px 12px 0 0;
+	}
+	.compare.versus tbody tr:last-child td.ours {
+		border-radius: 0 0 12px 12px;
+	}
+}
 /* Phones: each feature becomes a block, with the two products named under it. */
 @media (max-width: 639.9px) {
 	.compare.stack thead {

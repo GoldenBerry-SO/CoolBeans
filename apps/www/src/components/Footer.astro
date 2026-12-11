@@ -5,8 +5,16 @@ import { company } from '../catalog/company';
 import { footerGroups, pages } from '../catalog/pages';
 import { REPO } from '../catalog/site';
 
+// Where a group sits while the groups run in fewer columns than there are groups: the tallest one of the
+// row spans two rows, and the two short groups stack beside it, so no row of the grid is left half empty.
+// The last row takes the slack, which keeps the stacked groups at the gap every other pair has.
+const place: Partial<Record<(typeof footerGroups)[number]['id'], string>> = {
+	docs: 'sm:max-lg:row-span-2',
+	compare: 'max-sm:row-span-2',
+};
 const groups = footerGroups.map((group) => ({
 	...group,
+	place: place[group.id],
 	links: pages.filter((entry) => entry.group === group.id && entry.path !== '/'),
 }));
 ---
@@ -29,17 +37,17 @@ const groups = footerGroups.map((group) => ({
 				The open source licence layer for indie software. Keys, seats and usage, cool beans.
 			</p>
 		</div>
-		<nav aria-label="All pages" class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+		<nav aria-label="All pages" class="grid grid-cols-2 gap-x-6 gap-y-8 max-sm:grid-rows-[auto_auto_1fr] sm:grid-cols-3 sm:max-lg:grid-rows-[auto_1fr] lg:grid-cols-5">
 			{
 				groups.map((group) => (
-					<div>
+					<div class={group.place}>
 						<div class="mb-2 font-semibold text-[13px] text-ink lg:mb-3.5">{group.title}</div>
 						<ul class="m-0 flex list-none flex-col p-0 text-[13.5px] lg:gap-2.5">
 							{group.links.map((link) => (
 								<li>
 									<a
 										href={link.path}
-										class="inline-flex min-h-11 items-center text-[#6e6e68] hover:text-ink lg:min-h-0"
+										class="inline-flex min-h-11 items-center py-3 text-[#6e6e68] hover:text-ink max-lg:leading-5 lg:min-h-0 lg:py-0"
 									>
 										{link.label}
 									</a>

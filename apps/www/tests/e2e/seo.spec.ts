@@ -347,6 +347,27 @@ test('the imprint and the privacy page name the company as the register does', a
 	await expect(page.locator('main')).toContainText('Andmekaitse Inspektsioon');
 });
 
+test('the privacy page names each company that handles the data and where the cloud runs', async ({
+	page,
+}) => {
+	await page.goto('/privacy');
+	const main = page.locator('main');
+	for (const name of [
+		'Hetzner',
+		'Helsinki, Finland',
+		'Resend',
+		'Stripe',
+		'Cloudflare R2',
+		'jsDelivr',
+	]) {
+		await expect(main).toContainText(name);
+	}
+	// The hosted cloud has no PayPal configured, and no document backs a fixed reply time.
+	await expect(main).not.toContainText('PayPal');
+	await expect(main).not.toContainText('email delivery provider');
+	await expect(main).not.toContainText('within 30 days');
+});
+
 test('every answer carries the security headers, and the pages satisfy their own policy', async ({
 	page,
 }) => {

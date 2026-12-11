@@ -1,6 +1,6 @@
 ---
 // ABOUTME: The privacy page: what this website and the hosted cloud store, who else handles it and for how long.
-// ABOUTME: Every statement follows the code in this repository (apps/api, apps/web, packages/db); see the comments.
+// ABOUTME: Every statement follows the code in this repository or the deployment's manifests and DNS; see the comments.
 import { company } from '../catalog/company';
 import { pageAt } from '../catalog/pages';
 import { CLOUD, longDate, REPO, SITE } from '../catalog/site';
@@ -70,9 +70,11 @@ const crumbs = {
 			whether its sidebar is open. The console loads its typefaces from Google Fonts, so your
 			browser contacts Google when you open it.
 		</p>
+		<!-- apps/api/src/services/billing-gateway.ts: customers.create sends email, name and the account id. -->
 		<p>
-			If you subscribe to Cloud Pro, the payment runs through Stripe. Stripe holds the card
-			details; we hold the state of the subscription.
+			If you subscribe to Cloud Pro, the payment runs through Stripe. Stripe receives your
+			account email and your name if you gave one, and holds the card details; we hold the state
+			of the subscription.
 		</p>
 
 		<h2 id="customers">Your customers’ data</h2>
@@ -112,19 +114,50 @@ const crumbs = {
 			instruction.
 		</p>
 
+		<h2 id="hosting">Where the cloud runs</h2>
+		<!-- The deployment's manifests and the A record of app.coolbeans.tools, which answers from Hetzner's
+		     network in Finland. -->
+		<p>
+			app.coolbeans.tools runs on a dedicated server rented from Hetzner in Helsinki, Finland.
+			The application, its PostgreSQL database, its job queue and its logs are all on that
+			server.
+		</p>
+		<!-- The database operator's nightly logical backup (retention one month) and the cluster's volume backup
+		     (every 48 hours, kept 200 hours), both written to Cloudflare R2. -->
+		<p>
+			A copy of the database is written to Cloudflare R2 every night and deleted after one
+			month. The server’s other volumes, the job queue among them, are copied there every two
+			days and each copy is kept for about eight days.
+		</p>
+
 		<h2 id="others">The companies we rely on</h2>
 		<ul>
 			<li>
-				<strong>Stripe.</strong> Sales run on your own Stripe account, connected through Stripe
-				Connect. Our own Stripe account bills Cloud Pro.
+				<strong>Hetzner</strong> rents us the server in Helsinki that runs the cloud and holds
+				its database.
 			</li>
-			<li><strong>PayPal</strong>, when a product sells through it.</li>
 			<li>
-				<strong>An email delivery provider</strong>, which carries sign-in codes and key emails
-				and so sees the recipient’s address and the message.
+				<strong>Stripe.</strong> Sales run on your own Stripe account, connected through Stripe
+				Connect. Our own Stripe account bills Cloud Pro and receives your account email and
+				name.
 			</li>
-			<li><strong>Cloudflare</strong>, which delivers this website.</li>
+			<!-- packages/email/src/senders.ts (Resend for the cloud); the resend._domainkey and send.* records of
+			     coolbeans.tools, whose return path is Amazon SES in eu-west-1. -->
+			<li>
+				<strong>Resend</strong> delivers sign-in codes, key emails and key recovery emails, sent
+				from its region in Ireland. It receives the recipient’s address and the message, with
+				the code or the licence keys in it.
+			</li>
+			<li>
+				<strong>Cloudflare</strong> delivers this website and stores the backups described
+				above.
+			</li>
 			<li><strong>Google Fonts</strong>, for the console’s typefaces, as described above.</li>
+			<!-- apps/api/src/app.ts: Scalar at /docs loads cdn.jsdelivr.net/npm/@scalar/api-reference. -->
+			<li>
+				<strong>jsDelivr.</strong> The API reference at app.coolbeans.tools/docs loads its
+				viewer script from jsDelivr, so your browser contacts jsDelivr when you open it.
+			</li>
 		</ul>
 		<!-- apps/api/src/services/webhooks-out.ts. -->
 		<p>
@@ -144,6 +177,10 @@ const crumbs = {
 				licence has to keep answering.
 			</li>
 			<li>The audit log of who did what in your account is kept for the life of the account.</li>
+			<li>
+				Database backups are kept for one month, so deleted data leaves the backups within a
+				month of leaving the database.
+			</li>
 		</ul>
 		<p>
 			You can export your licences from the console as CSV or JSON. To close an account and have
@@ -165,7 +202,7 @@ const crumbs = {
 		<h2 id="rights">Your rights</h2>
 		<p>
 			Under the GDPR you have the right to access, correct, delete and export your personal
-			data, and to object to how it is used. Write to us and we will respond within 30 days.
+			data, and to object to how it is used. Write to us and we reply as soon as we can.
 			You may also complain to a supervisory authority; ours is the Estonian Data Protection
 			Inspectorate (Andmekaitse Inspektsioon).
 		</p>

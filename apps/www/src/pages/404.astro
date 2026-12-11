@@ -1,0 +1,20 @@
+---
+// ABOUTME: The page for a wrong address. Cloudflare Pages serves it with a 404 status for every
+// ABOUTME: path that is not a file, so an unknown address stops answering 200.
+import Page from '../components/Page.astro';
+---
+
+<Page title="Page not found | Cool Beans" description="This page does not exist." noindex>
+	<section class="mx-auto max-w-[760px] px-6 pt-20 pb-28 lg:px-10">
+		<h1 class="m-0 font-semibold text-[clamp(34px,4vw,48px)] leading-[1.06] tracking-[-0.025em]">
+			Page not found
+		</h1>
+		<p class="mt-4 mb-0 text-[18px] text-smoke leading-[1.55]">
+			This address has no page behind it. The <a
+				href="/"
+				class="font-semibold text-moss underline underline-offset-2">home page</a
+			> and the <a href="/docs" class="font-semibold text-moss underline underline-offset-2">docs</a
+			> are still where you left them.
+		</p>
+	</section>
+</Page>

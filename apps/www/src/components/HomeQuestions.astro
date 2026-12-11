@@ -1,0 +1,48 @@
+---
+// ABOUTME: The home page's short list of questions: only what its sections leave open, as native disclosures that
+// ABOUTME: open without a script, and the link to the page that answers everything.
+import { homeQuestions } from '../catalog/faq';
+---
+
+<section id="faq" class="scroll-mt-20 border-ink/7 border-t">
+	<div
+		class="mx-auto grid max-w-[1180px] gap-x-16 gap-y-8 px-6 py-22 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.4fr)] lg:px-10"
+	>
+		<div class="flex flex-col items-start gap-3">
+			<h2 class="m-0 font-semibold text-[clamp(32px,4vw,44px)] leading-[1.08] tracking-[-0.025em]">
+				Questions
+			</h2>
+			<a
+				href="/faq"
+				class="inline-flex min-h-11 items-center font-semibold text-[15px] text-moss hover:text-moss-dark"
+				>All questions</a
+			>
+		</div>
+		<div>
+			{
+				homeQuestions.map((entry) => (
+					<details class="group border-ink/10 border-t last:border-b">
+						<summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-[16.5px] leading-[1.35] [&::-webkit-details-marker]:hidden">
+							{entry.question}
+							<svg
+								width="16"
+								height="16"
+								viewBox="0 0 16 16"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.6"
+								aria-hidden="true"
+								class="shrink-0 text-fog transition-transform group-open:rotate-45"
+							>
+								<path d="M8 2.5v11M2.5 8h11" />
+							</svg>
+						</summary>
+						<p class="mt-0 max-w-[620px] pb-5 text-pretty text-[15px] text-smoke leading-[1.6]">
+							{entry.answer}
+						</p>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>

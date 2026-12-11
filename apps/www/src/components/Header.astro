@@ -1,6 +1,8 @@
 ---
 // ABOUTME: Sticky nav: logo, Product dropdown, anchor links, sign-in and the lime CTA.
-// ABOUTME: The dropdown is driven by the tiny vanilla script in index.astro (data-nav-*).
+// ABOUTME: The dropdown is driven by src/scripts/site.ts (data-nav-*); phones get a native disclosure menu.
+
+import { CLOUD, REPO } from '../catalog/site';
 
 const items = [
 	{
@@ -20,7 +22,7 @@ const items = [
 	{
 		href: '/#features',
 		title: 'Metered usage',
-		sub: 'Atomic caps at the edge',
+		sub: 'Quotas per licence',
 		icon: 'M5 19V11 M12 19V5 M19 19V14',
 	},
 	{
@@ -33,7 +35,7 @@ const items = [
 	{
 		href: '/docs/offline',
 		title: 'Offline validation',
-		sub: 'ed25519, no phone-home',
+		sub: 'Ed25519, checked on the device',
 		icon: 'M9 6l-5 6 5 6M15 6l5 6-5 6',
 	},
 	{
@@ -44,6 +46,14 @@ const items = [
 		racks: true,
 	},
 ];
+
+const links = [
+	['/#pricing', 'Pricing'],
+	['/docs', 'Docs'],
+	['/guides', 'Guides'],
+	['/compare', 'Compare'],
+];
+const phoneLinks = [...links, ['/faq', 'Questions'], [REPO, 'GitHub'], [CLOUD, 'Sign in']];
 ---
 
 <header
@@ -60,10 +70,12 @@ const items = [
 			/>
 			<span class="font-semibold text-[16px] text-ink tracking-tight">Cool Beans</span>
 		</a>
-		<nav class="relative hidden items-center gap-0.5 md:flex">
+		<nav aria-label="Main" class="relative hidden items-center gap-0.5 md:flex">
 			<button
 				type="button"
 				data-nav-toggle
+				aria-expanded="false"
+				aria-haspopup="true"
 				class="flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 font-medium text-[14.5px] text-slate-warm hover:bg-ink/4 hover:text-ink data-open:bg-ink/4 data-open:text-ink"
 			>
 				Product<svg
@@ -77,26 +89,16 @@ const items = [
 					aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg
 				>
 			</button>
-			<a
-				href="/#code"
-				class="rounded-lg px-3 py-2 font-medium text-[14.5px] text-slate-warm hover:bg-ink/4 hover:text-ink"
-				>Developers</a
-			>
-			<a
-				href="/#pricing"
-				class="rounded-lg px-3 py-2 font-medium text-[14.5px] text-slate-warm hover:bg-ink/4 hover:text-ink"
-				>Pricing</a
-			>
-			<a
-				href="/#selfhost"
-				class="rounded-lg px-3 py-2 font-medium text-[14.5px] text-slate-warm hover:bg-ink/4 hover:text-ink"
-				>Self-host</a
-			>
-			<a
-				href="/docs"
-				class="rounded-lg px-3 py-2 font-medium text-[14.5px] text-slate-warm hover:bg-ink/4 hover:text-ink"
-				>Docs</a
-			>
+			{
+				links.map(([href, label]) => (
+					<a
+						href={href}
+						class="rounded-lg px-3 py-2 font-medium text-[14.5px] text-slate-warm hover:bg-ink/4 hover:text-ink"
+					>
+						{label}
+					</a>
+				))
+			}
 
 			<div
 				data-nav-menu
@@ -146,12 +148,12 @@ const items = [
 		</nav>
 		<div class="flex-1"></div>
 		<a
-			href="https://app.coolbeans.tools"
-			class="whitespace-nowrap font-medium text-[14.5px] text-slate-warm hover:text-ink"
+			href={CLOUD}
+			class="hidden whitespace-nowrap font-medium text-[14.5px] text-slate-warm hover:text-ink sm:inline"
 			>Sign in</a
 		>
 		<a
-			href="https://app.coolbeans.tools"
+			href={CLOUD}
 			class="inline-flex items-center gap-[7px] whitespace-nowrap rounded-[9px] border border-lime-deep bg-lime px-3 py-[9px] font-semibold text-[14.5px] text-ink shadow-xs hover:bg-lime-hover sm:px-4"
 			>Start free<svg
 				width="14"
@@ -164,5 +166,40 @@ const items = [
 				aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg
 			></a
 		>
+		<details data-menu class="group md:hidden">
+			<summary
+				class="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg text-ink hover:bg-ink/4 [&::-webkit-details-marker]:hidden"
+				aria-label="Menu"
+			>
+				<svg
+					width="20"
+					height="20"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+					><path class="group-open:hidden" d="M4 7h16M4 12h16M4 17h16"></path><path
+						class="hidden group-open:block"
+						d="M6 6l12 12M18 6L6 18"></path></svg
+				>
+			</summary>
+			<nav
+				aria-label="Menu"
+				class="absolute inset-x-0 top-16 flex flex-col border-ink/8 border-b bg-white px-4 py-2 shadow-[0_18px_40px_rgba(26,26,25,0.12)] sm:px-6"
+			>
+				{
+					phoneLinks.map(([href, label]) => (
+						<a
+							href={href}
+							class="flex min-h-12 items-center border-ink/7 border-b font-medium text-[16px] text-ink last:border-b-0"
+						>
+							{label}
+						</a>
+					))
+				}
+			</nav>
+		</details>
 	</div>
 </header>

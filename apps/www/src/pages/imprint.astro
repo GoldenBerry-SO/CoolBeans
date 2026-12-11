@@ -1,0 +1,45 @@
+---
+// ABOUTME: The imprint: who runs coolbeans.tools and how to reach them, from src/catalog/company.ts.
+// ABOUTME: The details match the Estonian e-Business Register; the build fails if one is missing.
+import { company } from '../catalog/company';
+import { pageAt } from '../catalog/pages';
+import { SITE } from '../catalog/site';
+import Page from '../components/Page.astro';
+
+const page = pageAt('/imprint');
+const crumbs = {
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Cool Beans', item: `${SITE}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Imprint', item: `${SITE}/imprint` },
+	],
+};
+---
+
+<Page title={page.title} description={page.description} jsonld={crumbs}>
+	<article class="legal mx-auto max-w-[760px] px-6 pt-14 pb-24 lg:px-10">
+		<h1
+			class="m-0 font-semibold text-[clamp(34px,4.4vw,48px)] text-ink leading-[1.06] tracking-[-0.03em]"
+		>
+			Imprint
+		</h1>
+		<p>Cool Beans and coolbeans.tools are run by:</p>
+		<p>
+			<strong>{company.name}</strong><br />
+			{company.form}<br />
+			{company.address.map((line) => <>{line}<br /></>)}
+		</p>
+		<p>
+			{company.register}, registry code {company.registryCode}<br />
+			VAT number {company.vatNumber}<br />
+			Represented by {company.boardMember}, member of the management board
+		</p>
+		<p>
+			Email: <a href={`mailto:${company.email}`}>{company.email}</a>
+		</p>
+		<p>
+			Security reports: see <a href="/.well-known/security.txt">security.txt</a>. How personal
+			data is handled: <a href="/privacy">Privacy</a>.
+		</p>
+	</article>
+</Page>

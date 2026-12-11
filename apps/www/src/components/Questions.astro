@@ -1,0 +1,36 @@
+---
+// ABOUTME: A list of questions with their answers open, as the questions page and each comparison show them:
+// ABOUTME: a rule above each, the question as a heading, the answer and at most one link onward.
+interface Props {
+	questions: {
+		id?: string;
+		question: string;
+		answer: string;
+		more?: { href: string; label: string };
+	}[];
+}
+const { questions } = Astro.props;
+---
+
+<div class="grid gap-x-12 md:grid-cols-2">
+	{
+		questions.map((entry) => (
+			<div id={entry.id} class="scroll-mt-24 border-ink/10 border-t py-6">
+				<h3 class="m-0 text-balance font-semibold text-[17px] text-ink leading-[1.35]">
+					{entry.question}
+				</h3>
+				<p class="mt-2.5 mb-0 max-w-[520px] text-pretty text-[15px] text-smoke leading-[1.6]">
+					{entry.answer}
+				</p>
+				{entry.more && (
+					<a
+						href={entry.more.href}
+						class="mt-1 inline-flex min-h-11 items-center font-semibold text-[14.5px] text-moss hover:text-moss-dark"
+					>
+						{entry.more.label}
+					</a>
+				)}
+			</div>
+		))
+	}
+</div>

@@ -1,0 +1,128 @@
+---
+// ABOUTME: One page per product from src/catalog/alternatives.ts: the two feature by feature, when the other one is the
+// ABOUTME: better choice, when Cool Beans is, two questions people ask, and the maker's pages every fact came from.
+import { type Alternative, alternatives, features } from '../../catalog/alternatives';
+import { faqPage } from '../../catalog/faq';
+import { longDate, SITE } from '../../catalog/site';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import Page from '../../components/Page.astro';
+import Questions from '../../components/Questions.astro';
+
+export function getStaticPaths() {
+	return alternatives.map((entry) => ({ params: { app: entry.id }, props: { entry } }));
+}
+interface Props {
+	entry: Alternative;
+}
+const { entry } = Astro.props;
+const crumbs = {
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Cool Beans', item: `${SITE}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Compare', item: `${SITE}/compare` },
+		{ '@type': 'ListItem', position: 3, name: entry.heading, item: `${SITE}${entry.path}` },
+	],
+};
+const h2 =
+	'm-0 text-balance font-semibold text-[clamp(22px,2.4vw,27px)] leading-[1.15] tracking-[-0.02em]';
+---
+
+<Page title={entry.title} description={entry.description} jsonld={[crumbs, faqPage(entry.questions)]}>
+	<section class="mx-auto max-w-[940px] px-6 pt-10 lg:px-10">
+		<Crumbs href="/compare" label="Compare" />
+		<h1
+			class="mt-2 mb-0 text-balance font-semibold text-[clamp(34px,4.6vw,50px)] leading-[1.05] tracking-[-0.03em]"
+		>
+			{entry.heading}
+		</h1>
+		<p class="mt-5 mb-0 max-w-[700px] text-pretty text-[18px] text-smoke leading-[1.6]">
+			{entry.lead}
+		</p>
+		{
+			entry.notice && (
+				<p
+					id="notice"
+					class="mt-6 mb-0 max-w-[700px] rounded-[12px] border border-chip-line bg-chip px-4 py-3 text-[15px] text-ink leading-[1.55]"
+				>
+					{entry.notice}
+				</p>
+			)
+		}
+
+		<table id="compare" class="compare stack mt-10 w-full border-collapse text-[15px] leading-[1.45]">
+			<thead>
+				<tr>
+					<th scope="col"><span class="sr-only">Feature</span></th>
+					<th scope="col">Cool Beans</th>
+					<th scope="col">{entry.name}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					features.map((feature) => (
+						<tr>
+							<th scope="row" class="sm:w-[24%]">
+								{feature.label}
+							</th>
+							<td data-app="Cool Beans" class="ours sm:w-[38%]">
+								{feature.ours}
+							</td>
+							<td data-app={entry.name} class="sm:w-[38%]">
+								{entry.theirs[feature.id]}
+							</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+		<p class="mt-4 mb-0 text-[13.5px] text-fog leading-[1.6]">
+			{entry.name} as its maker describes it, read on <time data-checked datetime={entry.checked}
+				>{longDate(entry.checked)}</time
+			>. “Not stated” means the maker’s pages say nothing either way.
+		</p>
+
+		<div class="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
+			<div>
+				<h2 class={h2}>Choose {entry.name} when</h2>
+				<ul
+					id="choose"
+					class="mt-4 mb-0 flex list-disc flex-col gap-2 pl-5 text-[16px] text-smoke leading-[1.6] marker:text-lime-deep"
+				>
+					{entry.choose.map((reason) => <li>{reason}</li>)}
+				</ul>
+			</div>
+			<div>
+				<h2 class={h2}>Choose Cool Beans when</h2>
+				<p id="fit" class="mt-4 mb-0 text-pretty text-[16px] text-smoke leading-[1.6]">
+					{entry.fit}
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section id="questions" class="mx-auto mt-14 max-w-[940px] px-6 lg:px-10">
+		<h2 class:list={[h2, 'mb-5']}>Questions</h2>
+		<Questions questions={entry.questions} />
+	</section>
+
+	<section class="mx-auto mt-6 mb-16 max-w-[940px] px-6 lg:px-10">
+		<h2 class="m-0 font-semibold text-[15px]">Sources</h2>
+		<ul id="sources" class="mt-1 mb-0 flex list-none flex-wrap gap-x-6 p-0 text-[14px]">
+			{
+				entry.sources.map((source) => (
+					<li>
+						<a
+							href={source.href}
+							rel="noopener"
+							class="inline-flex min-h-11 items-center text-fog underline underline-offset-4 hover:text-ink"
+						>
+							{source.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+	<Cta />
+</Page>

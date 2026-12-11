@@ -2,20 +2,22 @@
 // ABOUTME: The six feature cards on the paper band: issuance, seats, metering, payments,
 // ABOUTME: edge validation, and self-host. Copy corrected where the design predated the product.
 
+import IssueFilm from './films/IssueFilm.astro';
+
 const features = [
 	{
 		title: 'Issue keys instantly',
-		body: 'Signed keys the moment someone pays. Per-product prefixes, tiers, and expiry baked in, no cron jobs.',
+		body: 'A key the moment someone pays, emailed to the buyer. Each product has its own prefix, and the plan and expiry travel with the key.',
 		icon: 'key',
 	},
 	{
 		title: 'Seats & activations',
-		body: 'Node-locked or floating leases. Customers free a seat themselves. The support ticket never gets filed.',
+		body: 'Node-locked machines or floating seats on a lease. Customers free a seat themselves in the portal.',
 		icon: 'seats',
 	},
 	{
 		title: 'Metered usage',
-		body: "Atomic counters in single guarded statements. Set a cap and you'll never get oversold, even under a thundering herd.",
+		body: 'Count usage per licence and set a quota that resets daily or monthly. The quota holds when requests arrive together.',
 		icon: 'meter',
 	},
 	{
@@ -25,7 +27,7 @@ const features = [
 	},
 	{
 		title: 'Works offline',
-		body: 'Signed ed25519 tokens verify locally, so your app opens with no network at all. Rotate signing keys without downtime.',
+		body: 'Signed Ed25519 tokens verify on the device, so your app opens with the network off. Signing keys rotate without downtime.',
 		icon: 'shield',
 	},
 	{
@@ -39,7 +41,7 @@ const features = [
 <section id="features" class="border-ink/7 border-y bg-paper">
 	<div class="mx-auto max-w-[1180px] px-6 py-22 lg:px-10">
 		<div class="mb-13 max-w-[640px]">
-			<div class="mb-3 font-semibold text-[14px] text-moss">Everything in one place</div>
+			
 			<h2
 				class="m-0 font-semibold text-[clamp(32px,4vw,44px)] leading-[1.08] tracking-[-0.025em]"
 			>
@@ -47,10 +49,11 @@ const features = [
 			</h2>
 			<p class="mt-4 mb-0 text-[17px] text-smoke leading-[1.55]">
 				Issuance, seats, metering, refunds. The whole path from a Stripe payment to a working
-				app, without the glue code.
+				app, in one service.
 			</p>
 		</div>
-		<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+		<div class="mb-10 max-w-[860px]"><IssueFilm /></div>
+			<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 			{
 				features.map((f) => (
 					<div class="rounded-[14px] border border-ink/9 bg-white p-6">

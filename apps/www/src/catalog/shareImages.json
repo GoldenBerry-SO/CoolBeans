@@ -1,0 +1,98 @@
+{
+	"/docs": {
+		"image": "/og/docs.png",
+		"headline": "What Cool Beans is"
+	},
+	"/docs/quickstart": {
+		"image": "/og/docs/quickstart.png",
+		"headline": "Quickstart"
+	},
+	"/docs/self-hosting": {
+		"image": "/og/docs/self-hosting.png",
+		"headline": "Self-hosting"
+	},
+	"/docs/sdk-typescript": {
+		"image": "/og/docs/sdk-typescript.png",
+		"headline": "TypeScript SDK"
+	},
+	"/docs/sdk-swift": {
+		"image": "/og/docs/sdk-swift.png",
+		"headline": "Swift SDK"
+	},
+	"/docs/cli": {
+		"image": "/og/docs/cli.png",
+		"headline": "The beans CLI"
+	},
+	"/docs/http-api": {
+		"image": "/og/docs/http-api.png",
+		"headline": "HTTP API"
+	},
+	"/docs/payments": {
+		"image": "/og/docs/payments.png",
+		"headline": "Payments"
+	},
+	"/docs/webhooks": {
+		"image": "/og/docs/webhooks.png",
+		"headline": "Outbound webhooks"
+	},
+	"/docs/offline": {
+		"image": "/og/docs/offline.png",
+		"headline": "Offline verification"
+	},
+	"/docs/migrate-from-lemonsqueezy": {
+		"image": "/og/docs/migrate-from-lemonsqueezy.png",
+		"headline": "Migrating from Lemon Squeezy"
+	},
+	"/guides": {
+		"image": "/og/guides.png",
+		"headline": "Guides to licensing software"
+	},
+	"/guides/licence-key-after-stripe-checkout": {
+		"image": "/og/guides/licence-key-after-stripe-checkout.png",
+		"headline": "How to generate a licence key after Stripe Checkout"
+	},
+	"/guides/offline-licence-verification-ed25519": {
+		"image": "/og/guides/offline-licence-verification-ed25519.png",
+		"headline": "How to verify a licence offline with Ed25519"
+	},
+	"/guides/licence-mac-app-outside-app-store": {
+		"image": "/og/guides/licence-mac-app-outside-app-store.png",
+		"headline": "How to license a Mac app sold outside the App Store"
+	},
+	"/guides/licence-electron-app": {
+		"image": "/og/guides/licence-electron-app.png",
+		"headline": "How to license an Electron app"
+	},
+	"/compare": {
+		"image": "/og/compare.png",
+		"headline": "Software licensing services compared"
+	},
+	"/compare/keygen": {
+		"image": "/og/compare/keygen.png",
+		"headline": "Keygen and Cool Beans"
+	},
+	"/compare/lemon-squeezy": {
+		"image": "/og/compare/lemon-squeezy.png",
+		"headline": "Lemon Squeezy and Cool Beans"
+	},
+	"/compare/paddle": {
+		"image": "/og/compare/paddle.png",
+		"headline": "Paddle and Cool Beans"
+	},
+	"/compare/gumroad": {
+		"image": "/og/compare/gumroad.png",
+		"headline": "Gumroad and Cool Beans"
+	},
+	"/compare/cryptlex": {
+		"image": "/og/compare/cryptlex.png",
+		"headline": "Cryptlex and Cool Beans"
+	},
+	"/compare/licensespring": {
+		"image": "/og/compare/licensespring.png",
+		"headline": "LicenseSpring and Cool Beans"
+	},
+	"/faq": {
+		"image": "/og/faq.png",
+		"headline": "Questions and answers"
+	}
+}

@@ -1,28 +1,7 @@
 ---
 // ABOUTME: Developer section: the five-line pitch and a tabbed, copyable code panel.
 // ABOUTME: Snippets match the real SDKs (Node + Swift) and the real keyless REST endpoint.
-
-const snippets = {
-	node: `import { CoolBeans } from '@coolbeans/sdk'
-
-const cb = new CoolBeans({ product: 'acme', storage })
-
-const state = await cb.open(licenseKey)
-
-if (state.decision === 'deny') lockApp(state.reason)`,
-	swift: `import CoolBeans
-
-let cb = CoolBeans(configuration: .init(product: "acme"))
-
-let state = await cb.open(licenseKey: key)
-
-if state.decision == .deny { lockApp(state.reason) }`,
-	curl: `curl https://app.coolbeans.tools/v1/validate \\
-  -H 'Content-Type: application/json' \\
-  -d '{"license_key":"ACME-A2B3-C4D5-E6F7","instance_id":"'"$MACHINE_ID"'"}'
-
-# → { "valid": true, "license": { "kind": "subscription", "plan": "Yearly" } }`,
-};
+import { CLOUD } from '../catalog/site';
 ---
 
 <section
@@ -30,20 +9,20 @@ if state.decision == .deny { lockApp(state.reason) }`,
 	class="mx-auto grid max-w-[1180px] items-center gap-14 px-6 py-22 lg:grid-cols-[0.92fr_1.08fr] lg:px-10"
 >
 	<div>
-		<div class="mb-3 font-semibold text-[14px] text-moss">Developer-first</div>
+		
 		<h2 class="m-0 font-semibold text-[clamp(32px,4vw,44px)] leading-[1.08] tracking-[-0.025em]">
-			One call. One decision.
+			One call, one decision
 		</h2>
 		<p class="mt-4 mb-0 text-[17px] text-smoke leading-[1.55]">
-			Call open() on launch and branch on the decision, nothing else. Activation, offline
-			tokens, seats, and renewals all happen behind that one call, online or not.
+			Call open() on launch and branch on the decision. Activation, offline
+			tokens, seats, and renewals all happen behind that one call, online or offline.
 		</p>
 		<div class="mt-6.5 flex flex-col gap-[13px]">
 			{
 				[
 					['Typed SDKs', ' for Node and Swift, one REST endpoint for everything else.'],
-					['The key is the credential.', ' No service secret ever ships in your app.'],
-					['No phone-home required.', ' Verify signatures locally.'],
+					['The key is the credential.', ' Your app carries no service secret.'],
+					['Works with the network off.', ' Signatures verify on the device.'],
 				].map(([strong, rest]) => (
 					<div class="flex items-start gap-[11px]">
 						<svg
@@ -91,6 +70,7 @@ if state.decision == .deny { lockApp(state.reason) }`,
 					<button
 						type="button"
 						data-code-tab={tab}
+						aria-pressed="false"
 						class="cursor-pointer rounded-[7px] border-none bg-transparent px-[13px] py-1.5 font-medium font-sans text-[13px] text-[#8a8a82] data-active:bg-lime/16 data-active:text-lime"
 					>
 						{tab === 'node' ? 'Node' : tab === 'swift' ? 'Swift' : 'cURL'}
@@ -102,7 +82,7 @@ if state.decision == .deny { lockApp(state.reason) }`,
 				type="button"
 				data-code-copy
 				data-copy-toast="Snippet copied."
-				title="Copy"
+				aria-label="Copy the snippet"
 				class="inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[7px] border border-white/14 bg-transparent text-[#b8b8af] hover:border-white/34 hover:text-white"
 				><svg
 					width="14"
@@ -132,7 +112,7 @@ if state.decision == .deny { lockApp(state.reason) }`,
 <span class="text-lime">let</span> state = <span class="text-lime">await</span> cb.<span class="text-[#a8e05f]">open</span>(licenseKey: key)
 
 <span class="text-lime">if</span> state.decision == .deny {'{'} <span class="text-[#a8e05f]">lockApp</span>(state.reason) {'}'}</pre>
-			<pre data-code-panel="curl" hidden class="m-0 text-[#e8e7e0]"><span class="text-[#a8e05f]">curl</span> https://app.coolbeans.tools/v1/validate \
+			<pre data-code-panel="curl" hidden class="m-0 text-[#e8e7e0]"><span class="text-[#a8e05f]">curl</span> {CLOUD}/v1/validate \
   -H <span class="text-[#e2b07a]">'Content-Type: application/json'</span> \
   -d <span class="text-[#e2b07a]">'{'{'}"license_key":"ACME-A2B3-C4D5-E6F7","instance_id":"'"$MACHINE_ID"'"{'}'}'</span>
 
@@ -140,7 +120,3 @@ if state.decision == .deny { lockApp(state.reason) }`,
 		</div>
 	</div>
 </section>
-
-<script is:inline define:vars={{ snippets }}>
-	window.__cbSnippets = snippets;
-</script>

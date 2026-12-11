@@ -5,7 +5,8 @@ description: Licence checks for macOS and iOS apps, with Keychain storage and th
 ---
 
 Licence checks for macOS and iOS apps. Activate a device, verify online, and keep working with no
-network at all. No service secret in the client, the key is the credential.
+network at all. The client carries the licence key and nothing else
+secret.
 
 ## Installing
 
@@ -62,8 +63,8 @@ Every inconclusive answer, offline, a 5xx, a timeout, an unknown key, keeps the 
 state. Only a fetched `disabled` or a signed expiry in the past denies.
 
 These names are the same strings the TypeScript SDK uses, and both SDKs run the same shared contract
-fixtures (`contract/access-states.json` in the main repo, copied into the Swift package's tests). If
-the two ever disagree about who keeps working, a test fails.
+fixtures (`contract/access-states.json` in the main repo, copied into the Swift package's tests). A
+disagreement between the two fails a test.
 
 `LicenseGate` wraps all of this for SwiftUI if you'd rather observe a status than a verdict.
 
@@ -80,9 +81,8 @@ are display only, and `if plan == "Pro"` breaks the day somebody renames a tier.
 
 ## Where the public key comes from
 
-Copy it out of the Cool Beans console and paste it into your source. Embedding it is the point: a
-machine that has never been online still has something to check a signature against, and on a
-notarised app tampering with the bundle breaks the code signature.
+Copy it out of the Cool Beans console and paste it into your source. The
+embedded key is what an install that has never been online checks signatures against.
 
 Keys fetched later from `/v1/pubkey` are merged with the embedded ones so a server-side rotation
 doesn't need an app update. **Embedded keys are never displaced.** They're the trust anchor that
@@ -104,27 +104,11 @@ It keeps itself fresh, so there's no cadence for you to pick:
 and it turns a network blip into visible flakiness. **Don't** treat a failed check as a reason to do
 anything abrupt: it already resolved to the last good state.
 
-## The three offline states
+## Offline states
 
-| State | Meaning | In your UI |
-|---|---|---|
-| `valid` | Verified and inside the token TTL | Unlock, say nothing |
-| `grace` | Past the TTL, licence has not expired | **Unlock.** Normal, not an error |
-| `expired` | No token, unverifiable, wrong device, disabled, or the licence ended | Lock, ask them to sign in |
-
-`grace` is the one people get wrong. It means "we haven't been able to check for a while", which
-happens on a plane. Don't shout about it.
-
-Three rules carry real product decisions:
-
-**A network failure never locks anyone out.** Grace past the TTL is unbounded for paid tiers. That's
-the offline-tolerant contract.
-
-**A signed `expires_at` in the past ends access, for every tier.** The token states the licence
-ended, so honouring it is reading the credential rather than guessing from a failed request. The
-server issues that date with a buffer, so someone who renews while offline has room to reconnect.
-
-**Trials get no grace at all**, or blocking the endpoint would be an unlimited trial.
+`offlineState()` returns `.valid`, `.grace` or `.expired`. Their meanings, and the three rules that
+decide between them, are in [Offline verification](/docs/offline#the-three-states). The short form:
+`.grace` unlocks, a signed expiry in the past locks, and a trial has no grace period.
 
 ## Seats
 
@@ -183,7 +167,7 @@ something you can't reach, not a defect. The token TTL is the dial.
 
 ## Clock rollback
 
-Offline expiry reads the system clock, and a user can set it back. The SDK remembers the highest
+A user can wind the system clock back to stretch an offline licence. The SDK remembers the highest
 server-stamped time it has seen and refuses to believe the clock has gone behind it. A clock that
 appears to have moved backwards is distrusted, never punished, so a dead CMOS battery or a fresh VM
 keeps working.

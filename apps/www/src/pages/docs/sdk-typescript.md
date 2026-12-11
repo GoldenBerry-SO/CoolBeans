@@ -4,8 +4,8 @@ title: TypeScript SDK
 description: One open() call for Node, Electron, Tauri and the browser, with offline verification built in.
 ---
 
-Licence checks for Node, Electron, Tauri and the browser. No service secret in the client, the key
-is the credential. Zero dependencies; Ed25519 verification uses WebCrypto.
+Licence checks for Node, Electron, Tauri and the browser. The app holds a licence key
+and no service secret. Zero dependencies; Ed25519 verification uses WebCrypto.
 
 ## Installing
 
@@ -73,11 +73,11 @@ an answer about another product stays inconclusive.
   license: LicenseObject | null }
 ```
 
-Branch on `decision`. Nothing else. `reason` is for what you say to the user: `grace` means nudge
-them online, `uninitialized` means ask for a key, `revoked` means the licence is gone.
+Branch on `decision`. Nothing else. `reason` chooses the words on screen;
+[What Cool Beans is](/docs#the-verdict) lists what each one means.
 
-It's a union rather than a boolean on purpose. "We have never established an entitlement" and
-"you were revoked" both mean locked, but they're different screens, and a boolean loses that.
+The verdict is a union because two kinds of locked need two screens: one asks for a key, the
+other points at support.
 
 `license` is the frozen §9 object, read off the cached token, so showing "Pro monthly, renews 12
 Aug" costs no extra call. It's display only, never gate a feature on `plan` or `kind`. `expiresAt`
@@ -101,7 +101,7 @@ somebody whose licence just ended.
 
 These are server-authored and signed into the token, which is what makes them safe in client code.
 `license.plan` is a label a vendor types and `license.kind` is our lifecycle bookkeeping: both are
-display only. `if (plan === 'Pro')` breaks the day somebody renames a tier.
+display only. A check on the plan name stops working when a tier is renamed.
 
 The capability names are the vendor's own invention. There's no catalog, and an absent name simply
 reads as off with nothing anywhere reporting it, so don't guess one. Your product's
@@ -121,11 +121,10 @@ product returns no lease and nothing more is scheduled. Your app doesn't know or
 is.
 
 **Never locks out on an inconclusive answer.** Offline, a 5xx, a timeout, an unknown key: all of it
-keeps the last known-good state. Only a fetched `disabled` or a signed expiry in the past denies.
+keeps the last known-good state. A denial takes a fetched `disabled` or a signed expiry in the past.
 
 **Cannot be extended by moving the clock back.** A wall-clock floor is persisted alongside the token
-and expiry is judged against it. A successful validation resets the floor, so a briefly wrong clock
-isn't a life sentence.
+and expiry is judged against it. The next successful validation sets a fresh floor.
 
 **Doesn't keep a CLI alive.** The background timers are unref'd, so a tool that opens, prints and
 exits, exits.
@@ -182,19 +181,9 @@ function fileStorage(path: string) {
 
 ## Offline behaviour
 
-Three rules are worth knowing because they carry product decisions:
-
-**A network failure never locks anyone out.** Grace past the token TTL is unbounded for paid tiers.
-That's the offline-tolerant contract, and it's why an app on a plane keeps working.
-
-**A signed `expires_at` in the past ends access, for every tier.** The token states the licence
-ended, so honouring it is reading the credential rather than guessing from a failed request. The
-server issues that date with a buffer, so a subscriber who renews while offline has room to
-reconnect.
-
-**Trials get no grace at all**, or blocking the endpoint would be an unlimited trial.
-
-`open()` already applies all three. If you want to see them directly, `offlineState()` is
+`open()` applies the three rules set out in [the offline cutoff](/docs/offline#the-offline-cutoff):
+a network failure keeps the app unlocked, a signed expiry in the past ends access, and a trial has
+no grace period. If you want to see them directly, `offlineState()` is
 network-free and returns `valid` (inside the token's TTL), `grace` (past it, licence still good,
 and **still unlocked**) or `expired`. `verifyOffline()` is the boolean form. Neither is the path to
 build on. See [Offline verification](/docs/offline) for the full model.

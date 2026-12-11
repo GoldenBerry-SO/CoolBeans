@@ -118,4 +118,4 @@ instance and it has everything.
 
 - [TypeScript SDK](/docs/sdk-typescript) for the full surface.
 - [Swift SDK](/docs/sdk-swift) for macOS and iOS.
-- [Payments](/docs/payments) to turn a Stripe price into a key.
+- [Payments](/docs/payments) once you are ready to sell.

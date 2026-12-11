@@ -1,0 +1,129 @@
+---
+// ABOUTME: One page per guide from src/catalog/guides.ts: the ways that use what the reader already has, each with its
+// ABOUTME: maker's page as the source, then the same job in Cool Beans, its close-up where one exists, and the way in.
+import { company } from '../../catalog/company';
+import { type Guide, guides } from '../../catalog/guides';
+import { longDate, SITE } from '../../catalog/site';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import IssueFilm from '../../components/films/IssueFilm.astro';
+import OfflineFilm from '../../components/films/OfflineFilm.astro';
+import Page from '../../components/Page.astro';
+
+export function getStaticPaths() {
+	return guides.map((entry) => ({ params: { guide: entry.slug }, props: { entry } }));
+}
+interface Props {
+	entry: Guide;
+}
+const { entry } = Astro.props;
+const url = `${SITE}${entry.path}`;
+// Spelled out here: the home page alone carries the Organization entry an "@id" could point at.
+const maker = {
+	'@type': 'Organization',
+	name: company.name,
+	url: 'https://goldenberry.so',
+	logo: `${SITE}/cool-beans-icon.png`,
+};
+const jsonld = [
+	{
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Cool Beans', item: `${SITE}/` },
+			{ '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE}/guides` },
+			{ '@type': 'ListItem', position: 3, name: entry.heading, item: url },
+		],
+	},
+	{
+		'@type': 'Article',
+		headline: entry.heading,
+		description: entry.description,
+		dateModified: entry.checked,
+		mainEntityOfPage: url,
+		image: `${SITE}/og${entry.path}.png`,
+		author: maker,
+		publisher: maker,
+	},
+];
+const h2 = 'm-0 font-semibold text-[clamp(24px,2.6vw,30px)] leading-[1.15] tracking-[-0.02em]';
+---
+
+<Page title={entry.title} description={entry.description} jsonld={jsonld}>
+	<article class="mx-auto max-w-[800px] px-6 pt-10 pb-16 lg:px-10">
+		<Crumbs href="/guides" label="Guides" />
+		<h1
+			class="mt-2 mb-0 text-balance font-semibold text-[clamp(34px,4.6vw,50px)] leading-[1.05] tracking-[-0.03em]"
+		>
+			{entry.heading}
+		</h1>
+		<p class="mt-5 mb-0 text-pretty text-[18px] text-smoke leading-[1.6]">{entry.lead}</p>
+
+		<section id="already" class="mt-12">
+			<h2 class={h2}>With what you already have</h2>
+			{
+				entry.already.map((way) => (
+					<div class="mt-8 border-ink/10 border-t pt-6">
+						<h3 class="m-0 font-semibold text-[19px] leading-[1.3]">{way.title}</h3>
+						<ol class="mt-3 mb-0 flex list-decimal flex-col gap-2 pl-5 text-[16px] text-smoke leading-[1.6] marker:font-semibold marker:text-moss">
+							{way.steps.map((step) => (
+								<li class="pl-1">{step}</li>
+							))}
+						</ol>
+						<a
+							data-source
+							href={way.source.href}
+							rel="noopener"
+							class="mt-1 inline-flex min-h-11 items-center text-[14px] text-fog underline underline-offset-4 hover:text-ink"
+						>
+							Source: {way.source.label}
+						</a>
+					</div>
+				))
+			}
+		</section>
+
+		<section id="ours" class="mt-14">
+			<h2 class={h2}>With Cool Beans</h2>
+			<p class="mt-4 mb-0 text-pretty text-[17px] text-smoke leading-[1.6]">{entry.ours.intro}</p>
+			{
+				entry.ours.film && (
+					<div class="mt-8">
+						{entry.ours.film === 'issue' && <IssueFilm />}
+						{entry.ours.film === 'offline' && <OfflineFilm />}
+					</div>
+				)
+			}
+			<ol class="mt-8 mb-0 flex list-none flex-col p-0">
+				{
+					entry.ours.steps.map((step, index) => (
+						<li class="flex gap-4 border-ink/10 border-t py-6">
+							<span
+								aria-hidden="true"
+								class="grid size-[26px] shrink-0 place-items-center rounded-full border border-chip-line bg-chip font-mono font-semibold text-[13px] text-moss"
+							>
+								{index + 1}
+							</span>
+							<div class="flex flex-col gap-1.5">
+								<h3 class="m-0 pt-0.5 font-semibold text-[17px] leading-[1.3]">{step.title}</h3>
+								<p class="m-0 text-[15.5px] text-smoke leading-[1.6]">{step.detail}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+			<a
+				href={entry.ours.page.href}
+				class="inline-flex min-h-11 items-center font-semibold text-[16px] text-moss hover:text-moss-dark"
+				>{entry.ours.page.label}</a
+			>
+		</section>
+
+		<p class="mt-10 mb-0 text-[13.5px] text-fog leading-[1.6]">
+			Steps for other tools follow their makers’ own documentation, read on <time
+				data-checked
+				datetime={entry.checked}>{longDate(entry.checked)}</time
+			>.
+		</p>
+	</article>
+	<Cta />
+</Page>

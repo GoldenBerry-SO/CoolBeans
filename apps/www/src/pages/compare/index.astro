@@ -1,0 +1,77 @@
+---
+// ABOUTME: The comparison page: Cool Beans beside every product in src/catalog/alternatives.ts on the questions that
+// ABOUTME: decide between them, each name leading to its own page with the full table and the sources.
+import { alternatives, type FeatureId, features } from '../../catalog/alternatives';
+import { pageAt } from '../../catalog/pages';
+import { longDate, SITE } from '../../catalog/site';
+import Cta from '../../components/Cta.astro';
+import Page from '../../components/Page.astro';
+
+const entry = pageAt('/compare');
+const shown: FeatureId[] = ['price', 'source', 'selfhost', 'offline', 'seller'];
+const columns = shown.map((id) => {
+	const feature = features.find((candidate) => candidate.id === id);
+	if (!feature) throw new Error(`No feature "${id}"`);
+	return feature;
+});
+const checked = alternatives[0].checked;
+const crumbs = {
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Cool Beans', item: `${SITE}/` },
+		{ '@type': 'ListItem', position: 2, name: 'Compare', item: `${SITE}/compare` },
+	],
+};
+---
+
+<Page title={entry.title} description={entry.description} jsonld={crumbs}>
+	<section class="mx-auto max-w-[1180px] px-6 pt-14 pb-20 lg:px-10">
+		<h1 class="m-0 font-semibold text-[clamp(36px,4.6vw,52px)] leading-[1.04] tracking-[-0.03em]">
+			Software licensing services compared
+		</h1>
+		<p class="mt-4 mb-0 max-w-[680px] text-pretty text-[18px] text-smoke leading-[1.55]">
+			Some of these are licensing platforms and some are checkouts that hand out keys. Each name
+			opens the full comparison, with the maker’s own pages behind every line and a plain account
+			of when that product is the better choice.
+		</p>
+		<div id="all" class="mt-10 overflow-x-auto">
+			<table class="compare w-full min-w-[920px] border-collapse text-[14px] leading-[1.45]">
+				<thead>
+					<tr>
+						<th scope="col"><span class="sr-only">Product</span></th>
+						{columns.map((column) => <th scope="col">{column.label}</th>)}
+					</tr>
+				</thead>
+				<tbody>
+					<tr data-app="cool-beans" class="bg-chip/60">
+						<th scope="row" class="pl-3">Cool Beans</th>
+						{columns.map((column) => <td class="ours">{column.ours}</td>)}
+					</tr>
+					{
+						alternatives.map((app) => (
+							<tr data-app={app.id}>
+								<th scope="row" class="whitespace-nowrap pl-3">
+									<a
+										href={app.path}
+										class="inline-flex min-h-11 items-center font-semibold text-moss underline underline-offset-4 hover:text-moss-dark"
+									>
+										{app.name}
+									</a>
+								</th>
+								{shown.map((id) => (
+									<td>{app.theirs[id]}</td>
+								))}
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+		<p class="mt-4 mb-0 text-[13.5px] text-fog leading-[1.6]">
+			Each product as its maker describes it, read on <time datetime={checked}
+				>{longDate(checked)}</time
+			>. “Not stated” means the maker’s pages say nothing either way.
+		</p>
+	</section>
+	<Cta />
+</Page>

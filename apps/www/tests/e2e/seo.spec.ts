@@ -263,6 +263,26 @@ for (const app of alternatives) {
 	});
 }
 
+test('a card on the guides page or the comparison page opens wherever it is clicked', async ({
+	page,
+}) => {
+	const hubs = [
+		{ hub: '/guides', list: '#all', to: guides[0].path },
+		{ hub: '/compare', list: '#apps', to: alternatives[0].path },
+	];
+	for (const { hub, list, to } of hubs) {
+		await page.goto(hub);
+		// The arrow in the corner moves when the card is hovered: the pointer rests on it first, as a hand would.
+		const arrow = await page.locator(`main ${list} li`).first().locator('svg').last().boundingBox();
+		if (!arrow) throw new Error(`${hub}: the first card has no arrow`);
+		const at = { x: arrow.x + arrow.width / 2, y: arrow.y + arrow.height / 2 };
+		await page.mouse.move(at.x, at.y);
+		await page.waitForTimeout(300);
+		await page.mouse.click(at.x, at.y);
+		await expect(page, hub).toHaveURL(new RegExp(`${to}$`));
+	}
+});
+
 test('the guides page and the comparison page lead to every one of theirs', async ({ page }) => {
 	await page.goto('/guides');
 	expect(await hrefs(page, 'main #all a')).toEqual(guides.map((guide) => guide.path));

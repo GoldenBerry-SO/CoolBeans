@@ -1,6 +1,11 @@
 # ABOUTME: Multi-stage image for the Cool Beans API and worker (PRD §18) — Node on Alpine.
 # ABOUTME: Build target selects api or worker; both share the pruned monorepo install.
 
+# What the running services start from: Node, without the tools that install packages.
+FROM node:22.24.0-alpine AS node-only
+RUN rm -rf /usr/local/lib/node_modules /opt/yarn-v* \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
+
 FROM node:22.24.0-alpine AS base
 RUN corepack enable
 WORKDIR /app
@@ -16,9 +21,20 @@ FROM installer AS builder
 # skipping its Astro build keeps the api/worker image lean and fast.
 RUN pnpm exec turbo build --filter='!@coolbeans/www'
 
-FROM base AS runtime
+# The built tree with only the packages its programs import: the API, the worker, the
+# migrate CLI and the beans CLI. pnpm cannot prune a workspace in place, so the development
+# install is removed and a production one for those programs and the workspace packages
+# they depend on takes its place. Lifecycle scripts stay off: the root "prepare" calls
+# husky, a development tool this install leaves out.
+FROM builder AS production
+RUN find . -name node_modules -type d -prune -exec rm -rf {} + \
+    && pnpm install --frozen-lockfile --prod --ignore-scripts \
+       --filter '@coolbeans/api...' --filter '@coolbeans/worker...' --filter '@coolbeans/cli...'
+
+FROM node-only AS runtime
 ENV NODE_ENV=production
-COPY --from=builder /app ./
+WORKDIR /app
+COPY --from=production /app ./
 RUN addgroup -S app && adduser -S app -G app && mkdir -p /app/data && chown -R app:app /app/data
 USER app
 EXPOSE 3000

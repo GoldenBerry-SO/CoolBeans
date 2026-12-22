@@ -5,6 +5,7 @@ packages:
   - scripts/journey
 overrides:
   '@esbuild-kit/core-utils>esbuild': 0.28.2
+  'drizzle-kit>esbuild': 0.28.2
 allowBuilds:
   workerd: true
   better-sqlite3: true

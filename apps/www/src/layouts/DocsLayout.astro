@@ -45,7 +45,7 @@ const linkClass = (href: string) =>
 
 <Layout title={entry.title} description={entry.description} jsonld={crumbs}>
 	<Header />
-	<div class="mx-auto max-w-[1180px] px-6 pt-4 md:hidden">
+	<div class="mx-auto max-w-[1180px] px-6 pt-4 lg:hidden">
 		<details data-menu class="group rounded-xl border border-ink/10 bg-paper">
 			<summary
 				class="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 font-semibold text-[15px] text-ink [&::-webkit-details-marker]:hidden"
@@ -83,7 +83,7 @@ const linkClass = (href: string) =>
 		</details>
 	</div>
 	<div class="mx-auto flex max-w-[1180px] gap-10 px-6 py-10 lg:px-10">
-		<aside class="hidden w-[220px] flex-none md:block">
+		<aside class="hidden w-[220px] flex-none lg:block">
 			<nav aria-label="Docs" class="sticky top-24 flex flex-col gap-6">
 				{
 					nav.map((group) => (

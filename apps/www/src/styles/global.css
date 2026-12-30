@@ -60,8 +60,9 @@
 	--color-chip-line: #dcecb5;
 	--color-smoke: #54544e;
 	--color-slate-warm: #4a4a44;
-	--color-fog: #7a7a72;
-	--color-ash: #9a9a92;
+	/* Small labels and source links appear on white, paper and cream. */
+	--color-fog: #65655e;
+	--color-ash: #6b6b63;
 	--color-bone: #f2f1ea;
 	--color-sage: #84895f;
 }

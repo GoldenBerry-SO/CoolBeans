@@ -20,7 +20,12 @@ export interface FakeClock {
 // normal 7-day token on this fake clock, but the SDK verifies its `exp` against the real
 // Date.now(); once the real calendar passes `start + 7 days`, that token reads as past-TTL and
 // offlineState flips valid -> grace. Bump this forward (and only forward) before then.
-export function fakeClock(start = '2027-01-01T09:00:00.000Z'): FakeClock {
+//
+// The Stripe Connect handshake reaches its limit sooner, 15 minutes after `start`: a state row
+// takes `expires_at` from this clock and `created_at` from the database's own now(), and the
+// table refuses a row that expires before it was created. So the date to bump by is `start`
+// itself, and clock-ahead-of-calendar.test.ts fails by name once the calendar reaches it.
+export function fakeClock(start = '2028-01-01T09:00:00.000Z'): FakeClock {
 	let current = new Date(start).getTime();
 	return {
 		now: () => new Date(current),

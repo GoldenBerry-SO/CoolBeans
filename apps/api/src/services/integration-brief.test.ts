@@ -43,7 +43,18 @@ describe('buildAgentGuide', () => {
 		for (const path of ['/v1/activate', '/v1/validate', '/v1/heartbeat', '/v1/pubkey']) {
 			expect(guide, path).toContain(path);
 		}
-		expect(guide).toContain('npm i @coolbeans/sdk');
+		const install = guide.slice(guide.indexOf('## Install'), guide.indexOf('## Integrate'));
+		expect(install).toContain('[Cool Beans](https://github.com/GoldenBerry-SO/CoolBeans)');
+		expect(install).toContain(
+			'[npm publication](https://github.com/GoldenBerry-SO/CoolBeans/issues/123)',
+		);
+		expect(install).toContain(
+			'pnpm --filter @coolbeans/sdk install --frozen-lockfile --ignore-scripts',
+		);
+		expect(install).toContain('pnpm --filter @coolbeans/sdk build');
+		expect(install).toContain('pnpm -C packages/sdk pack');
+		expect(install).toContain('npm install ./vendor/coolbeans-sdk-0.1.0.tgz');
+		expect(guide).not.toMatch(/\bnpm (?:i|install) @coolbeans\/sdk/);
 		expect(guide).toContain('coolbeans-swift');
 	});
 

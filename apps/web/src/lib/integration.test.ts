@@ -171,7 +171,17 @@ describe('buildSnippets', () => {
 
 	it('gives each SDK target its install line', () => {
 		const snippets = buildSnippets(product(), BASE, KEYS);
-		expect(snippets.find((s) => s.target === 'node')?.install).toBe('npm i @coolbeans/sdk');
+		const ts = snippets.filter((s) => s.target !== 'swift');
+		expect(ts.map((s) => s.target).sort()).toEqual(['browser', 'electron', 'node', 'tauri']);
+		for (const { target, build, install } of ts) {
+			expect(build, target).toEqual([
+				'pnpm --filter @coolbeans/sdk install --frozen-lockfile --ignore-scripts',
+				'pnpm --filter @coolbeans/sdk build',
+				'pnpm -C packages/sdk pack',
+			]);
+			expect(install, target).toBe('npm install ./vendor/coolbeans-sdk-0.1.0.tgz');
+		}
+		expect(snippets.find((s) => s.target === 'swift')?.build).toBeUndefined();
 		expect(snippets.find((s) => s.target === 'swift')?.install).toContain('coolbeans-swift');
 	});
 });

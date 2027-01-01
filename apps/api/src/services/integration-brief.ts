@@ -56,7 +56,29 @@ customers.
 
 ## Install
 
-- JavaScript / TypeScript (Node, Electron, Tauri, browser): \`npm i @coolbeans/sdk\`
+### JavaScript and TypeScript (Node, Electron, Tauri, browser)
+
+Build the SDK from source while [npm publication](https://github.com/GoldenBerry-SO/CoolBeans/issues/123)
+is pending. With Node.js 22.13+ and pnpm 11.14.0, run these commands at the root of a
+separate checkout of [Cool Beans](https://github.com/GoldenBerry-SO/CoolBeans).
+
+\`\`\`sh
+pnpm --filter @coolbeans/sdk install --frozen-lockfile --ignore-scripts
+pnpm --filter @coolbeans/sdk build
+pnpm -C packages/sdk pack
+\`\`\`
+
+Copy the archive from \`packages/sdk/\` to a \`vendor/\` folder in your app. From your app’s
+root, install the local file. If pack printed a different filename, use that name.
+
+\`\`\`sh
+npm install ./vendor/coolbeans-sdk-0.1.0.tgz
+\`\`\`
+
+Keep the archive with \`package.json\` and \`package-lock.json\` in version control for \`npm ci\`.
+
+### Swift
+
 - Swift (macOS): add the SwiftPM package \`${SWIFT_PACKAGE_URL}\` from \`0.1.0\`.
 
 ## Integrate (TypeScript) — this is the whole thing

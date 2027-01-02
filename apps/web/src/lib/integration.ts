@@ -25,6 +25,8 @@ export interface Snippet {
 	label: string;
 	/** The Prism-ish language tag for display; also used for the fenced block in copy. */
 	language: string;
+	/** Commands to run at the repository root before installing a local package. */
+	build?: readonly string[];
 	/** The install/dependency line, when the target has one. */
 	install?: string;
 	code: string;
@@ -291,7 +293,18 @@ function tsSnippet(
 		'',
 		TS_OPEN,
 	].join('\n');
-	return { target, label, language: 'ts', install: 'npm i @coolbeans/sdk', code };
+	return {
+		target,
+		label,
+		language: 'ts',
+		build: [
+			'pnpm --filter @coolbeans/sdk install --frozen-lockfile --ignore-scripts',
+			'pnpm --filter @coolbeans/sdk build',
+			'pnpm -C packages/sdk pack',
+		],
+		install: 'npm install ./vendor/coolbeans-sdk-0.1.0.tgz',
+		code,
+	};
 }
 
 function swiftSnippet(

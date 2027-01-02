@@ -32,7 +32,12 @@ resolves which product a key belongs to.
 
 ## 2. Wire it into your app
 
-This is the whole integration:
+Use the server where you issued the test key in step 1. In the TypeScript example below,
+replace `https://licences.example.com` with that server’s address, leaving off `/v1`.
+If you issued the key on Cool Beans Cloud, leave out `baseUrl`. The client will use
+`https://app.coolbeans.tools`.
+
+Here’s when to open a licence and release the seat.
 
 ```ts
 const state = await cb.open(licenseKey);   // on launch, and when a key is pasted
@@ -40,7 +45,7 @@ if (state.decision === 'deny') lock(state);
 await cb.release();                        // on sign-out
 ```
 
-With the constructor, in full:
+Set the server address when you create the client.
 
 ```ts
 import { CoolBeans } from '@coolbeans/sdk';

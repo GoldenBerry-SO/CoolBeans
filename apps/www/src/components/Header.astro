@@ -1,6 +1,6 @@
 ---
 // ABOUTME: Sticky nav: logo, Product dropdown, anchor links, sign-in and the lime CTA.
-// ABOUTME: The dropdown is driven by src/scripts/site.ts (data-nav-*); phones get a native disclosure menu.
+// ABOUTME: Both menus use native disclosures. The shared script adds dismissal and focus handling.
 
 import { CLOUD, REPO } from '../catalog/site';
 
@@ -53,109 +53,116 @@ const links = [
 	['/guides', 'Guides'],
 	['/compare', 'Compare'],
 ];
-const phoneLinks = [...links, ['/faq', 'Questions'], [REPO, 'GitHub'], [CLOUD, 'Sign in']];
+const phoneLinks = [
+	['/#features', 'Features'],
+	['/#integrations', 'Integrations'],
+	['/docs/offline', 'Offline validation'],
+	['/#selfhost', 'Self-host'],
+	...links,
+	['/faq', 'Questions'],
+	[REPO, 'GitHub'],
+	[CLOUD, 'Sign in'],
+];
 ---
 
 <header
-	class="sticky top-0 z-40 border-ink/8 border-b bg-white/85 backdrop-blur-xl"
+	class="relative top-0 z-40 data-sticky:sticky border-ink/8 border-b bg-white"
 >
-	<div class="mx-auto flex h-16 max-w-[1180px] items-center gap-3 px-4 sm:gap-6.5 sm:px-6 lg:px-10">
-		<a href="/" class="flex items-center gap-2.5">
+	<div class="@container mx-auto flex h-16 max-w-[1180px] items-center gap-[8px] px-[16px] min-[368px]:gap-[12px] min-[640px]:px-[24px] min-[1024px]:gap-[26px] min-[1024px]:px-[40px]">
+		<!-- If there isn’t room for the name, wrap it below the visible icon. -->
+		<a href="/" class="flex max-h-[34px] min-w-[31px] flex-wrap content-start items-center gap-[10px] overflow-clip">
 			<img
 				src="/cool-beans-icon.png"
 				alt="Cool Beans"
 				width="31"
 				height="31"
-				class="size-[31px] rounded-lg object-cover"
+				class="size-[31px] shrink-0 rounded-lg object-cover"
 			/>
-			<span class="font-semibold text-[16px] text-ink tracking-tight">Cool Beans</span>
+			<span aria-hidden="true" class="whitespace-nowrap font-semibold text-[16px] text-ink leading-none tracking-tight">Cool Beans</span>
 		</a>
-		<nav aria-label="Main" class="relative hidden items-center gap-0.5 md:flex">
-			<button
-				type="button"
-				data-nav-toggle
-				aria-expanded="false"
-				aria-haspopup="true"
-				class="flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 font-medium text-[14.5px] text-slate-warm hover:bg-ink/4 hover:text-ink data-open:bg-ink/4 data-open:text-ink"
-			>
-				Product<svg
-					width="13"
-					height="13"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2.2"
-					class="transition-transform duration-150 in-data-open:rotate-180"
-					aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg
+		<!-- Account for the browser’s minimum font size when choosing the menu. -->
+		<nav aria-label="Main" class="relative hidden items-center gap-[2px] @min-[max(784px,68ch)]:flex">
+			<details name="topbar" class="group/product">
+				<summary
+					class="flex cursor-pointer items-center gap-[4px] rounded-lg px-[12px] py-2 font-medium text-[14.5px] text-slate-warm hover:bg-ink/4 hover:text-ink list-none group-open/product:bg-ink/4 group-open/product:text-ink [&::-webkit-details-marker]:hidden"
 				>
-			</button>
+					Product<svg
+						width="13"
+						height="13"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.2"
+						class="transition-transform duration-150 group-open/product:rotate-180"
+						aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg
+					>
+				</summary>
+				<div
+					class="absolute top-full left-0 grid max-h-[calc(100dvh-4rem)] w-[540px] overflow-y-auto overscroll-contain animate-[cbrise_.16s_ease_both] grid-cols-2 gap-1 rounded-[14px] border border-ink/10 bg-white p-3.5 shadow-[0_18px_50px_rgba(26,26,25,0.16)]"
+				>
+					{
+						items.map((item) => (
+							<a href={item.href} class="flex gap-[11px] rounded-[10px] p-[11px] hover:bg-cream">
+								<span class="inline-flex size-[34px] flex-none items-center justify-center rounded-lg bg-chip">
+									<svg
+										width="18"
+										height="18"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="#3f6b12"
+										stroke-width="1.8"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										{item.circle && <circle cx="7.5" cy="8" r="4" />}
+										{item.rect && <rect x="3" y="4" width="18" height="12" rx="2" />}
+										{item.dots && (
+											<>
+												<circle cx="6" cy="6" r="2.6" />
+												<circle cx="18" cy="18" r="2.6" />
+											</>
+										)}
+										{item.racks && (
+											<>
+												<rect x="3" y="4" width="18" height="7" rx="2" />
+												<rect x="3" y="13" width="18" height="7" rx="2" />
+											</>
+										)}
+										<path d={item.icon} />
+									</svg>
+								</span>
+								<span>
+									<span class="block font-semibold text-[14px] text-ink">{item.title}</span>
+									<span class="block text-[12.5px] text-fog">{item.sub}</span>
+								</span>
+							</a>
+						))
+					}
+				</div>
+			</details>
 			{
 				links.map(([href, label]) => (
 					<a
 						href={href}
-						class="rounded-lg px-3 py-2 font-medium text-[14.5px] text-slate-warm hover:bg-ink/4 hover:text-ink"
+						class="rounded-lg px-[12px] py-2 font-medium text-[14.5px] text-slate-warm hover:bg-ink/4 hover:text-ink"
 					>
 						{label}
 					</a>
 				))
 			}
-
-			<div
-				data-nav-menu
-				hidden
-				class="absolute top-[46px] left-0 grid w-[540px] animate-[cbrise_.16s_ease_both] grid-cols-2 gap-1 rounded-[14px] border border-ink/10 bg-white p-3.5 shadow-[0_18px_50px_rgba(26,26,25,0.16)]"
-			>
-				{
-					items.map((item) => (
-						<a href={item.href} data-nav-close class="flex gap-[11px] rounded-[10px] p-[11px] hover:bg-cream">
-							<span class="inline-flex size-[34px] flex-none items-center justify-center rounded-lg bg-chip">
-								<svg
-									width="18"
-									height="18"
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="#3f6b12"
-									stroke-width="1.8"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									aria-hidden="true"
-								>
-									{item.circle && <circle cx="7.5" cy="8" r="4" />}
-									{item.rect && <rect x="3" y="4" width="18" height="12" rx="2" />}
-									{item.dots && (
-										<>
-											<circle cx="6" cy="6" r="2.6" />
-											<circle cx="18" cy="18" r="2.6" />
-										</>
-									)}
-									{item.racks && (
-										<>
-											<rect x="3" y="4" width="18" height="7" rx="2" />
-											<rect x="3" y="13" width="18" height="7" rx="2" />
-										</>
-									)}
-									<path d={item.icon} />
-								</svg>
-							</span>
-							<span>
-								<span class="block font-semibold text-[14px] text-ink">{item.title}</span>
-								<span class="block text-[12.5px] text-fog">{item.sub}</span>
-							</span>
-						</a>
-					))
-				}
-			</div>
 		</nav>
 		<div class="flex-1"></div>
 		<a
 			href={CLOUD}
-			class="hidden whitespace-nowrap font-medium text-[14.5px] text-slate-warm hover:text-ink sm:inline"
+			class="hidden whitespace-nowrap font-medium text-[14.5px] text-slate-warm hover:text-ink min-[640px]:inline"
 			>Sign in</a
 		>
 		<a
 			href={CLOUD}
-			class="inline-flex items-center gap-[7px] whitespace-nowrap rounded-[9px] border border-lime-deep bg-lime px-3 py-[9px] font-semibold text-[14.5px] text-ink shadow-xs hover:bg-lime-hover sm:px-4"
+			class="inline-flex min-h-[44px] items-center gap-[7px] whitespace-nowrap rounded-[9px] border border-lime-deep bg-lime px-[12px] py-[9px] font-semibold text-[14.5px] text-ink leading-tight shadow-xs hover:bg-lime-hover min-[640px]:px-[16px]"
 			>Start free<svg
+				class="hidden min-[368px]:block"
 				width="14"
 				height="14"
 				viewBox="0 0 24 24"
@@ -166,9 +173,9 @@ const phoneLinks = [...links, ['/faq', 'Questions'], [REPO, 'GitHub'], [CLOUD, '
 				aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg
 			></a
 		>
-		<details data-menu class="group md:hidden">
+		<details name="topbar" data-menu class="group @min-[max(784px,68ch)]:hidden">
 			<summary
-				class="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg text-ink hover:bg-ink/4 [&::-webkit-details-marker]:hidden"
+				class="flex size-[44px] cursor-pointer list-none items-center justify-center rounded-lg text-ink hover:bg-ink/4 [&::-webkit-details-marker]:hidden"
 				aria-label="Menu"
 			>
 				<svg
@@ -187,7 +194,7 @@ const phoneLinks = [...links, ['/faq', 'Questions'], [REPO, 'GitHub'], [CLOUD, '
 			</summary>
 			<nav
 				aria-label="Menu"
-				class="absolute inset-x-0 top-16 flex flex-col border-ink/8 border-b bg-white px-4 py-2 shadow-[0_18px_40px_rgba(26,26,25,0.12)] sm:px-6"
+				class="absolute inset-x-0 top-16 flex max-h-[calc(100dvh-4rem)] flex-col overflow-y-auto overscroll-contain [scroll-padding-block:min(48px,25%)] border-ink/8 border-b bg-white px-4 py-2 shadow-[0_18px_40px_rgba(26,26,25,0.12)] sm:px-6"
 			>
 				{
 					phoneLinks.map(([href, label]) => (

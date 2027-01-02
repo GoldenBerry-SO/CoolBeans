@@ -22,11 +22,20 @@ table is tested on every push rather than only on a Mac.
 
 ## The whole integration
 
+The Swift client sends licence checks to `https://app.coolbeans.tools` by default.
+If you use Cool Beans Cloud, leave the `baseURL` argument out of the initializer.
+
+For a [self-hosted server](/docs/self-hosting), pass its address as a Foundation `URL`.
+Replace `https://licences.example.com` with the server that issued the key. The SDK
+adds `/v1` when it builds each request.
+
 ```swift
 import CoolBeans
+import Foundation
 
 let cb = CoolBeans(configuration: .init(
   product: "clementine",
+  baseURL: URL(string: "https://licences.example.com")!,
   publicKeys: ["1": "BASE64_PUBLIC_KEY"]   // embed these at build time
 ))
 

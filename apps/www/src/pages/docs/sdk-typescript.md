@@ -32,10 +32,16 @@ cd packages/sdk && pnpm build
 
 ## The whole integration
 
+Set `baseUrl` to the server that issued the licence. For a self-hosted app, replace
+`https://licences.example.com` with your own address. The client adds paths such as
+`/v1/activate`. If you omit `baseUrl`, the SDK sends checks to Cool Beans Cloud at
+`https://app.coolbeans.tools`.
+
 ```ts
 import { CoolBeans } from '@coolbeans/sdk';
 
 const cb = new CoolBeans({
+  baseUrl: 'https://licences.example.com',
   publicKeys: { '1': 'BASE64_PUBLIC_KEY' }, // bundle these in your app
   // product: 'clementine',  // required only if you sell more than one product, see below
 });

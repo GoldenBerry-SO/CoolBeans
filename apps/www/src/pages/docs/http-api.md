@@ -182,9 +182,12 @@ lifetime or manually issued key.
 
 ## Interactive reference
 
-Any instance serves an OpenAPI reference at **`/docs`**, rendered from the document at `/doc`. It
-describes the frozen public contract on this page, which is written out explicitly and pinned by a
-test rather than derived from the handlers. The admin surface is not in it.
+Browse the [interactive reference](https://app.coolbeans.tools/docs) or open the
+[OpenAPI document](https://app.coolbeans.tools/doc). If you run your own server, use `/docs`
+and `/doc` on that server.
+
+The document covers activation, validation, deactivation, heartbeats, usage and public keys.
+For the customer portal and key sets, use the examples above. The admin API is separate.
 
 For a coding agent, `GET /v1/llms.txt` is the complete integration guide as markdown, and
 `GET /v1/integration/<slug>` is your product's brief with its real base URL, slug, key prefix, seat

@@ -19,7 +19,7 @@ const groups = footerGroups.map((group) => ({
 }));
 ---
 
-<footer class="border-ink/9 border-t">
+<footer class="wrap-anywhere border-ink/9 border-t">
 	<div
 		class="mx-auto grid max-w-[1180px] gap-x-8 gap-y-10 px-6 pt-14 pb-10 lg:grid-cols-[1.1fr_3.4fr] lg:px-10"
 	>
@@ -67,7 +67,7 @@ const groups = footerGroups.map((group) => ({
 				<span>© 2026 {company.name}</span>
 				<span>Made with ❤️ in Berlin 🇪🇺</span>
 			</div>
-			<div class="flex items-center gap-1">
+			<div class="flex flex-wrap items-center gap-1">
 				<a
 					href={`mailto:${company.email}`}
 					class="inline-flex min-h-11 items-center px-2 font-mono text-[13px] text-fog hover:text-ink"

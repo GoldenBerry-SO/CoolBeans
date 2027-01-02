@@ -180,8 +180,12 @@ const linkClass = (href: string) =>
 		font-size: inherit;
 		color: inherit;
 	}
+	/* Scroll wide tables independently, including when the sidebar takes space. */
 	.docs-prose table {
+		display: block;
 		width: 100%;
+		overflow-x: auto;
+		overflow-wrap: normal;
 		border-collapse: collapse;
 		margin: 1em 0 1.4em;
 		font-size: 14.5px;
@@ -203,14 +207,20 @@ const linkClass = (href: string) =>
 		border-left: 3px solid var(--color-lime-deep);
 		color: var(--color-smoke);
 	}
-	/* Phones: a wide table scrolls inside itself and a long inline name wraps, so the page never does. */
-	@media (max-width: 767.9px) {
-		.docs-prose table {
-			display: block;
-			overflow-x: auto;
-		}
-		.docs-prose :not(pre) > code {
-			overflow-wrap: anywhere;
+	/* Keep host names and long identifiers inside the column when readers enlarge text. */
+	.docs-prose {
+		overflow-wrap: anywhere;
+	}
+	.docs-prose :not(pre) > code {
+		overflow-wrap: anywhere;
+		display: inline-block;
+		max-width: 100%;
+		vertical-align: baseline;
+	}
+	@media (max-width: 390px) {
+		.docs-prose th,
+		.docs-prose td {
+			padding-inline: 4px;
 		}
 	}
 	.docs-prose hr {

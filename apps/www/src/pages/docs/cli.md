@@ -13,11 +13,15 @@ purchase lookup, all with a `--json` flag so you can script any of it.
 publishes it is in place and fires on a `v*` tag; no such tag has been pushed, so
 `npm i -g @coolbeans/cli` won't resolve. Run it from the repo:
 
+<!--email_off-->
+
 ```sh
 pnpm install
 pnpm --filter @coolbeans/cli build
 node packages/cli/dist/index.js key issue --product clementine --email you@example.com
 ```
+
+<!--/email_off-->
 
 Every command needs to know where the server is and needs the admin token, so set
 `COOLBEANS_URL` and `COOLBEANS_ADMIN_TOKEN` first (see [Global options](#global-options)) or pass
@@ -54,6 +58,8 @@ export COOLBEANS_ADMIN_TOKEN=...   # the ADMIN_TOKEN from your instance config
 
 ### `beans product create`
 
+<!--email_off-->
+
 ```sh
 beans product create \
   --slug clementine \
@@ -63,6 +69,8 @@ beans product create \
   --limit 3 \
   --model node_locked
 ```
+
+<!--/email_off-->
 
 | Option | Required | Default | What it is |
 |---|---|---|---|
@@ -88,9 +96,13 @@ One line per product: slug, key prefix, activation limit.
 
 ### `beans key issue`
 
+<!--email_off-->
+
 ```sh
 beans key issue --product clementine --email buyer@example.com
 ```
+
+<!--/email_off-->
 
 | Option | Required | Default | What it is |
 |---|---|---|---|
@@ -165,9 +177,13 @@ posting to `/admin/products/<slug>/grants`. See [Payments](/docs/payments).
 
 ### `beans purchase`
 
+<!--email_off-->
+
 ```sh
 beans purchase --email buyer@example.com
 beans purchase --provider-id cs_test_...
 ```
+
+<!--/email_off-->
 
 Look up a purchase by buyer email or by the provider's id. Prints JSON.

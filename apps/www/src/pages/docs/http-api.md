@@ -160,9 +160,13 @@ last_validated_at } ] }`. The live devices holding a seat, so a buyer can free o
 
 ### `POST /v1/portal/recover`
 
+<!--email_off-->
+
 ```json
 { "email": "buyer@example.com" }
 ```
+
+<!--/email_off-->
 
 Returns `{ ok: true, message: "If we have licenses for that email, they are on their way." }`.
 

@@ -18,7 +18,7 @@ import Film from './Film.astro';
 			<span class="f-pill">Paid</span>
 		</div>
 		<div class="is-what">Acme Pro</div>
-		<div class="f-quiet">dana@example.com</div>
+		<div class="f-quiet"><Fragment set:html="<!--email_off-->" />dana@example.com<Fragment set:html="<!--/email_off-->" /></div>
 		<div class="f-mono is-event">checkout.session.completed</div>
 	</div>
 	<div class="f-card is-card" data-f="card">
@@ -31,7 +31,7 @@ import Film from './Film.astro';
 				data-f="g4">-E6F7</span
 			><span data-f="g5">-H8JK</span>
 		</div>
-		<div class="f-quiet" data-f="mail">Perpetual · emailed to dana@example.com</div>
+		<div class="f-quiet" data-f="mail">Perpetual · emailed to <Fragment set:html="<!--email_off-->" />dana@example.com<Fragment set:html="<!--/email_off-->" /></div>
 		<div class="is-tiles">
 			<div class="f-tile">
 				<div class="f-label">SEATS</div>

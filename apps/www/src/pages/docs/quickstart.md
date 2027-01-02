@@ -18,9 +18,13 @@ product slug, a key prefix, and the key itself.
 
 **Or from the CLI.** The `beans` CLI talks to the same admin API:
 
+<!--email_off-->
+
 ```sh
 beans key issue --product clementine --email you@example.com
 ```
+
+<!--/email_off-->
 
 That prints the key. Add `--kind subscription`, `--plan "Pro monthly"`, `--seats 5` or
 `--entitlements '{"export_4k":true}'` if you want more than the defaults. See

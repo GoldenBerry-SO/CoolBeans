@@ -2,11 +2,11 @@
 # ABOUTME: Build target selects api or worker; both share the pruned monorepo install.
 
 # What the running services start from: Node, without the tools that install packages.
-FROM node:22.24.0-alpine AS node-only
+FROM node:26.15.1-alpine AS node-only
 RUN rm -rf /usr/local/lib/node_modules /opt/yarn-v* \
     /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
 
-FROM node:22.24.0-alpine AS base
+FROM node:26.15.1-alpine AS base
 RUN corepack enable
 WORKDIR /app
 

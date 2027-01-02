@@ -21,36 +21,44 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-copy]')) {
 	});
 }
 
-const navToggle = document.querySelector<HTMLElement>('[data-nav-toggle]');
-const navMenu = document.querySelector<HTMLElement>('[data-nav-menu]');
-function setNav(open: boolean) {
-	if (!navToggle || !navMenu) return;
-	navMenu.hidden = !open;
-	navToggle.setAttribute('aria-expanded', String(open));
-	if (open) navToggle.dataset.open = '';
-	else delete navToggle.dataset.open;
-}
-navToggle?.addEventListener('click', (e) => {
-	e.stopPropagation();
-	setNav(navMenu ? navMenu.hidden === true : false);
-});
-document.addEventListener('click', (e) => {
-	if (navMenu && !navMenu.hidden && !navMenu.contains(e.target as Node)) setNav(false);
-});
-document.addEventListener('keydown', (e) => {
-	if (e.key === 'Escape') setNav(false);
-});
-for (const link of document.querySelectorAll('[data-nav-close]')) {
-	link.addEventListener('click', () => setNav(false));
+// The disclosures work without scripts. Close the top menu when the reader moves on.
+for (const menu of document.querySelectorAll<HTMLDetailsElement>('header details')) {
+	const closeOutside = (event: Event) => {
+		if (menu.open && event.target instanceof Node && !menu.contains(event.target))
+			menu.open = false;
+	};
+	document.addEventListener('click', closeOutside);
+	document.addEventListener('focusin', closeOutside);
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && menu.open && menu.getClientRects().length) {
+			menu.open = false;
+			menu.querySelector('summary')?.focus({ preventScroll: true });
+		}
+	});
 }
 
-// The phone menus are native disclosures; a tap on a link to a place on the same page closes them.
-for (const menu of document.querySelectorAll<HTMLDetailsElement>('details[data-menu]')) {
+// A link to another section of the current page should leave that section visible.
+for (const menu of document.querySelectorAll<HTMLDetailsElement>(
+	'header details, details[data-menu]',
+)) {
 	for (const link of menu.querySelectorAll('a')) {
 		link.addEventListener('click', () => {
 			menu.open = false;
 		});
 	}
+}
+
+// A reader may already have followed a native link before this script loaded.
+// Let an open menu scroll away with the page until it closes.
+const header = document.querySelector('header');
+if (header) {
+	const stickWhenClosed = () => {
+		if (header.querySelector('details[open]')) return;
+		header.dataset.sticky = '';
+		header.removeEventListener('toggle', stickWhenClosed, true);
+	};
+	header.addEventListener('toggle', stickWhenClosed, true);
+	stickWhenClosed();
 }
 
 // The code tabs on the landing page: one panel shown, and the copy button takes the shown one.

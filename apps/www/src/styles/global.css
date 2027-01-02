@@ -108,7 +108,8 @@ html {
 	*::after {
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
+		/* Even a 0.01ms transition can move a heading after a browser follows its link. */
+		transition-duration: 0s !important;
 	}
 }
 

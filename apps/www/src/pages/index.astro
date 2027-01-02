@@ -35,4 +35,27 @@ import Layout from '../layouts/Layout.astro';
 		<Cta />
 	</main>
 	<Footer />
+	<dialog
+		data-manual-copy
+		aria-labelledby="manual-title"
+		aria-describedby="manual-help"
+		class="m-auto max-h-[90dvh] w-[min(90vw,540px)] rounded-2xl bg-white p-5 text-ink shadow-xl backdrop:bg-ink/50"
+	>
+		<div class="flex items-center justify-between gap-2">
+			<h2 id="manual-title" class="m-0 text-xl font-semibold">Copy the text</h2>
+			<button
+				type="button"
+				class="min-h-11 cursor-pointer rounded-lg bg-ink px-4 font-medium text-white"
+			>Close</button>
+		</div>
+		<p id="manual-help" class="mt-2 mb-4 text-sm text-smoke">
+			Automatic copying didn’t work. Press ⌘C or Ctrl+C, or choose Copy from the selection menu.
+		</p>
+		<textarea
+			readonly
+			spellcheck="false"
+			aria-label="Text to copy"
+			class="block max-h-[38dvh] w-full resize-none rounded-lg border border-ink/30 bg-shell p-3 font-mono text-base"
+		></textarea>
+	</dialog>
 </Layout>

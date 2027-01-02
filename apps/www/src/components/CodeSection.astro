@@ -71,7 +71,7 @@ import { CLOUD } from '../catalog/site';
 						type="button"
 						data-code-tab={tab}
 						aria-pressed="false"
-						class="cursor-pointer rounded-[7px] border-none bg-transparent px-[13px] py-1.5 font-medium font-sans text-[13px] text-[#8a8a82] data-active:bg-lime/16 data-active:text-lime"
+						class="cursor-pointer rounded-[7px] border-none bg-transparent px-[13px] py-1.5 font-medium font-sans text-[13px] text-[#acaca2] data-active:bg-lime/16 data-active:text-lime"
 					>
 						{tab === 'node' ? 'Node' : tab === 'swift' ? 'Swift' : 'cURL'}
 					</button>
@@ -97,7 +97,12 @@ import { CLOUD } from '../catalog/site';
 				></button
 			>
 		</div>
-		<div class="overflow-x-auto px-5.5 py-5 font-mono text-[13.5px] leading-[1.85]">
+		<div
+			role="region"
+			aria-label="Code example"
+			tabindex="0"
+			class="overflow-x-auto px-5.5 py-5 font-mono text-[13.5px] leading-[1.85] focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-lime"
+		>
 			<pre data-code-panel="node" class="m-0 text-[#e8e7e0]"><span class="text-lime">import</span> {'{'} CoolBeans {'}'} <span class="text-lime">from</span> <span class="text-[#e2b07a]">'@coolbeans/sdk'</span>
 
 <span class="text-lime">const</span> cb = <span class="text-lime">new</span> <span class="text-[#a8e05f]">CoolBeans</span>({'{'} product: <span class="text-[#e2b07a]">'acme'</span>, storage {'}'})
@@ -116,7 +121,7 @@ import { CLOUD } from '../catalog/site';
   -H <span class="text-[#e2b07a]">'Content-Type: application/json'</span> \
   -d <span class="text-[#e2b07a]">'{'{'}"license_key":"ACME-A2B3-C4D5-E6F7","instance_id":"'"$MACHINE_ID"'"{'}'}'</span>
 
-<span class="text-[#6b7a52]"># → {'{'} "valid": true, "license": {'{'} "kind": "subscription", "plan": "Yearly" {'}'} {'}'}</span></pre>
+<span class="text-[#a8b48c]"># → {'{'} "valid": true, "license": {'{'} "kind": "subscription", "plan": "Yearly" {'}'} {'}'}</span></pre>
 		</div>
 	</div>
 </section>

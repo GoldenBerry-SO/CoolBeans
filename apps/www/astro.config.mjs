@@ -11,6 +11,8 @@ export default defineConfig({
 	// Pages answers it directly and the canonical link, the sitemap and every internal link agree.
 	trailingSlash: 'never',
 	build: { format: 'file' },
+	// Keep comments in the setup examples readable on the dark code background.
+	markdown: { shikiConfig: { theme: 'github-dark-default' } },
 	// Nothing is inlined into the HTML: every script stays a file of its own, so the
 	// Content-Security-Policy in public/_headers runs no inline script.
 	vite: {

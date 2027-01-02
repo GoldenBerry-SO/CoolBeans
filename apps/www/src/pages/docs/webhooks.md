@@ -54,6 +54,8 @@ delivery log.
 Every payload carries `event` (`type`, `created_at`), the `license` object exactly as the public
 API serializes it (`key`, `status`, `kind`, `plan`, `product`, `expires_at`), and `buyer`:
 
+<!--email_off-->
+
 ```json
 {
   "event":   { "type": "license.issued", "created_at": "2026-08-21T20:41:00.000Z" },
@@ -61,6 +63,8 @@ API serializes it (`key`, `status`, `kind`, `plan`, `product`, `expires_at`), an
   "buyer":   { "email": "someone@example.com" }
 }
 ```
+
+<!--/email_off-->
 
 `buyer.email` is the address the licence was issued to, so you can wire a CRM or a Slack message
 without looking the customer up first. It rides on all six event types, so you never have to branch

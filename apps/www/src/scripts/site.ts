@@ -13,12 +13,35 @@ export function toast(message: string) {
 	}, 1900);
 }
 
+// Only confirm a completed write. A slower response must not replace a more recent one.
+const manual = document.querySelector<HTMLDialogElement>('[data-manual-copy]');
+manual?.querySelector('button')?.addEventListener('click', () => manual.close());
+let copyNumber = 0;
+async function copy(button: HTMLElement, text: string) {
+	if (!text) return;
+	const request = ++copyNumber;
+	if (toastEl) toastEl.hidden = true;
+	try {
+		await navigator.clipboard.writeText(text);
+	} catch {
+		if (request !== copyNumber) return;
+		const field = manual?.querySelector('textarea');
+		if (!field || !manual?.showModal) {
+			toast('Copy unavailable. Select the text to copy it.');
+			return;
+		}
+		field.value = text;
+		field.rows = Math.min(8, text.split('\n').length + 1);
+		manual.showModal();
+		field.focus();
+		field.select();
+		return;
+	}
+	if (request === copyNumber) toast(button.dataset.copyToast ?? 'Copied.');
+}
+
 for (const el of document.querySelectorAll<HTMLElement>('[data-copy]')) {
-	el.addEventListener('click', () => {
-		const text = el.dataset.copy ?? '';
-		navigator.clipboard?.writeText(text).catch(() => {});
-		toast(el.dataset.copyToast ?? 'Copied.');
-	});
+	el.addEventListener('click', () => copy(el, el.dataset.copy ?? ''));
 }
 
 // The disclosures work without scripts. Close the top menu when the reader moves on.
@@ -78,8 +101,8 @@ for (const tab of tabs) {
 }
 if (tabs.length) setTab('node');
 
-document.querySelector<HTMLElement>('[data-code-copy]')?.addEventListener('click', (e) => {
+const copySnippet = document.querySelector<HTMLButtonElement>('[data-code-copy]');
+copySnippet?.addEventListener('click', () => {
 	const shown = [...panels].find((panel) => !panel.hidden);
-	navigator.clipboard?.writeText(shown?.textContent ?? '').catch(() => {});
-	toast((e.currentTarget as HTMLElement).dataset.copyToast ?? 'Copied.');
+	if (shown?.textContent) void copy(copySnippet, shown.textContent);
 });
